@@ -58,7 +58,8 @@ export function BigItems() {
     <div className="big-items">
       <p className="label">And the big stuff</p>
       <ul>{bigItems.map((b) => (<li key={b}>{b}</li>))}</ul>
-      <p className="small muted"><Pending>Conditions pending</Pending> How some items need to be prepared, such as gas canisters and vehicles, is being confirmed. Check with us before you load them.</p>
+      <p className="small muted"><strong>Gas canisters must be empty.</strong></p>
+      <p className="small muted"><Pending>Conditions pending</Pending> How vehicles and boats need to be prepared is being confirmed. Check with us before you load them.</p>
     </div>
   );
 }

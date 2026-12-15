@@ -21,7 +21,7 @@ export const steps = [
 export const exclusions = ["Asbestos", "Hazardous waste"];
 
 // Bigger items we take on top of the seven metals.
-export const bigItems = ["Old vehicles and car bodies", "Boats", "Shipping containers", "Farm equipment", "Wire and cable", "Gas canisters"];
+export const bigItems = ["Old vehicles and car bodies", "Boats", "Shipping containers", "Farm equipment", "Wire and cable", "Gas canisters (empty)"];
 
 export const img = {
   hero: "hero-bin-pickup-farm-shed",

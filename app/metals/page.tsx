@@ -47,7 +47,7 @@ export default function Page() {
           <div>
             <p className="label accent">The big stuff</p>
             <h2 className="h1">Old vehicles, boats, containers.&nbsp;Yes.</h2>
-            <p className="lead">If it's mostly metal and too big for the ute, we still want it. Paddock bombs, old boats, shipping containers, farm equipment, wire and gas canisters.</p>
+            <p className="lead">If it's mostly metal and too big for the ute, we still want it. Paddock bombs, old boats, shipping containers, farm equipment, wire and empty gas canisters.</p>
             <BigItems />
           </div>
         </div>

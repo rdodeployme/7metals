@@ -184,6 +184,8 @@ p a, .town-empty a { color: var(--accent-text); text-underline-offset: 3px; }
 @media (min-width: 900px) { .metals-foot { grid-template-columns: 1fr auto; } }
 .big-items { margin-bottom: 20px; }
 .big-items ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.big-items p + p { margin-top: 6px; }
+.big-items strong { color: var(--ink); }
 .big-items li { padding: 8px 12px; border: 1px solid var(--ink); background: var(--surface); font-weight: 700; font-size: 15px; border-radius: 6px; }
 .split .big-items { margin-top: 24px; }
 .exclusions { border: 1px solid var(--ink); padding: 14px 18px; background: var(--surface); }
