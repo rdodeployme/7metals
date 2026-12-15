@@ -22,7 +22,7 @@ export default function Page() {
             </ul>
             <p className="label accent">What happens next</p>
             <ol className="next">
-              <li>We look at your town and your set-up.</li>
+              <li>We look at your town and your set-up. The pilot is within 100&nbsp;km of Geelong; further out, we keep your details for the next stage.</li>
               <li>We call you to talk it through.</li>
               <li>If it fits, we agree the terms and drop the bins.</li>
             </ol>

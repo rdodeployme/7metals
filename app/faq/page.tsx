@@ -11,7 +11,7 @@ const deal: [string, ReactNode][] = [
   ["Can I sell to other scrap buyers as well?", "No. Collector partners sell their scrap only to us. That's what makes it worth us supplying bins and sending a truck to your town."],
   ["How do I collect the metal?", "However suits you. Locals can drop it at your place, or you can do your own runs around the district, or both."],
   ["What do I need?", "Room for a bin or a stockpile, a spot a truck can get in and out of, and ideally a ute or trailer."],
-  ["Where are you recruiting?", "Within about 200\u00a0km of Geelong, town by town. The map shows the working plan, and you can apply from anywhere in that range."],
+  ["Where are you recruiting?", "The pilot is within 100\u00a0km of Geelong, and that is where we are recruiting now. Next we extend to 200\u00a0km, then 300\u00a0km. If you are further out, register your interest and we will contact you when we reach your town."],
   ["When are you open?", "Seven days a week."],
 ];
 const metals: [string, ReactNode][] = [
