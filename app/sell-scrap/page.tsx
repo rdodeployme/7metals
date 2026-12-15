@@ -3,17 +3,17 @@ import Link from "next/link";
 import { PageHead, MetalsGrid, Exclusions, BigItems, Pending } from "@/components/Bits";
 import { ApplyForm } from "@/components/ApplyForm";
 
-export const metadata: Metadata = { title: "Sell your scrap", description: "Got scrap metal in the shed or paddock? Take it to your local collector partner, or tell us what you've got." };
+export const metadata: Metadata = { title: "Sell your scrap", description: "Got scrap metal in the shed or paddock? Tell us what you've got and where, and we'll point you to the nearest collector partner as they come on." };
 
 export default function Page() {
   return (
     <>
-      <PageHead label="Sell your scrap" title="Scrap in the shed? Cash it in locally." lead="You don't need to be a partner. Take your metal to the collector partner in your area, or tell us what you've got and where." />
+      <PageHead label="Sell your scrap" title="Scrap in the shed? Sell it locally." lead="You don't need to be a partner. We're signing up collector partners now, so tell us what you've got and where." />
       <section className="section">
         <div className="wrap">
           <ol className="steps three">
             <li className="step"><span className="step-num">01</span><h3 className="h3">Sort what you can</h3><p>Keep copper, brass and aluminium apart from steel. Sorted metal is worth more than a mixed pile.</p></li>
-            <li className="step"><span className="step-num">02</span><h3 className="h3">Find your local partner</h3><p>Check <Link href="/map/">the map</Link> for your town. No partner yet? Use the form below.</p></li>
+            <li className="step"><span className="step-num">02</span><h3 className="h3">Tell us where you are</h3><p>Use the form below. We'll point you to the nearest collector partner as they come on.</p></li>
             <li className="step"><span className="step-num">03</span><h3 className="h3">Drop it off or get it picked up</h3><p>Your partner takes it from there. Big load, an old vehicle or a container? Tell us and we'll work out the truck.</p></li>
           </ol>
           <p><Pending>Partner network opening</Pending> We're signing up collector partners now, so your town may not have one yet. Send the form and we'll point you to the nearest one as they come on.</p>

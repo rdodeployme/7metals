@@ -12,11 +12,11 @@ export default function Page() {
       <section className="section map-section">
         <div className="wrap">
           <PartnerMap />
-          <p className="small muted map-note">Proposed areas only. Towns, order and truck runs are a working plan and will change. Distances are road estimates. The solid orange ring is 100&nbsp;km from Geelong in a straight line, and the dashed rings are 200&nbsp;km and 300&nbsp;km. Towns are grouped by road distance.</p>
+          <p className="small muted map-note">Proposed areas only. Towns, order and truck runs are a working plan and will change. Distances are road estimates. Stages are by road distance from Geelong: 100&nbsp;km, 200&nbsp;km and 300&nbsp;km. The rings are a guide to each stage, with the solid orange ring marking the pilot.</p>
           <p className="map-note">Outside the pilot area or not listed? <Link href="/apply/">Register your interest</Link> and we'll contact you when we reach your town.</p>
         </div>
       </section>
-      <CtaBand title="One partner per patch." body="We're looking for the right person in each town, not a crowd. Get in early for yours." />
+      <CtaBand />
     </>
   );
 }

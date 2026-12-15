@@ -136,8 +136,8 @@ export default function Home() {
           <Photo name={img.tubs} alt="Sorted scrap metals in separate tubs" />
           <div>
             <p className="label accent">Just got scrap to sell?</p>
-            <h2 className="h1">Take it to your local collector&nbsp;partner.</h2>
-            <p className="lead">You don't have to be a partner to cash in a shed clean-out. Find the partner near you, or tell us what you've got.</p>
+            <h2 className="h1">Sell it close to&nbsp;home.</h2>
+            <p className="lead">You don't have to be a partner to clear out the shed. We're signing up collector partners now. Tell us what you've got and we'll point you to the nearest one as they come on.</p>
             <Link href="/sell-scrap/" className="btn btn-outline btn-lg">Sell your scrap</Link>
           </div>
         </div>

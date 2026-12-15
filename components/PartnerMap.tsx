@@ -40,8 +40,10 @@ export function PartnerMap() {
         maxZoom: 13, minZoom: 6,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(m);
-      [[100, "#FF5A1F", 2.5], [200, "#14171A", 1.5], [300, "#6F7983", 1]].forEach(([km, color, weight]) => {
-        L.circle(GEELONG, { radius: (km as number) * 1000, color: color as string, weight: weight as number, dashArray: km === 100 ? undefined : "6 6", fill: false, interactive: false }).addTo(m);
+      // Stages are by road distance (100 / 200 / 300 km). Roads wind, so the guide rings are drawn at the
+      // straight-line distance that separates the stages in the data, to keep rings and town labels consistent.
+      [[94, "#FF5A1F", 2.5], [155.5, "#14171A", 1.5], [250, "#6F7983", 1]].forEach(([km, color, weight]) => {
+        L.circle(GEELONG, { radius: (km as number) * 1000, color: color as string, weight: weight as number, dashArray: km === 94 ? undefined : "6 6", fill: false, interactive: false }).addTo(m);
       });
       runs.forEach((r) => L.polyline(r.path as [number, number][], { color: r.launch_stops > 0 ? "#FF5A1F" : "#6F7983", weight: r.launch_stops > 0 ? 3 : 1.5, opacity: r.launch_stops > 0 ? 0.9 : 0.6, interactive: false }).addTo(m));
       L.marker(GEELONG, { icon: L.divIcon({ className: "", html: '<div class="pin-home">GEELONG</div>', iconSize: [0, 0] }), interactive: false }).addTo(m);
