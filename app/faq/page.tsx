@@ -49,7 +49,7 @@ function Group({ items, tag }: { items: [string, ReactNode][]; tag?: boolean }) 
 export default function Page() {
   return (
     <>
-      <PageHead label="FAQ and compliance" title="Straight answers." lead="What's settled, and what we're still confirming. Nothing here is dressed up." />
+      <PageHead label="FAQ and compliance" title={"Straight\u00a0answers."} lead="What's settled, and what we're still confirming. Nothing here is dressed up." />
       <section className="section">
         <div className="wrap faq-wrap">
           <h2 className="h2">The deal</h2>

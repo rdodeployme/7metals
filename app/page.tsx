@@ -15,7 +15,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="label accent">Collector partners wanted · Regional Victoria</p>
             <h1 className="display hero-title"><span>We drop the bin.</span> <span>You fill it.</span> <span className="accent">We pay you.</span></h1>
-            <p className="lead">Turn your town's scrap metal into a second income. We supply the bins and send the truck. You get half the published yard price on every load.</p>
+            <p className="lead"><strong>You just get the metal together. We do all the hard work.</strong> Our bins, our truck, our haul. You get half the published yard price on every load.</p>
             <div className="btn-row">
               <Link href="/apply/" className="btn btn-primary btn-lg">Become a collector partner</Link>
               <Link href="/how-it-works/" className="btn btn-ghost btn-lg">See how it works</Link>
@@ -26,6 +26,23 @@ export default function Home() {
           </div>
         </div>
         <div className="wrap">
+          <div className="parts">
+            <div className="part">
+              <p className="label">Your part</p>
+              <p className="part-title">Get it together.</p>
+              <p>Gather the scrap in one place, or have a load ready. That's it.</p>
+            </div>
+            <div className="part part-us">
+              <p className="label">Our part</p>
+              <p className="part-title">Everything else.</p>
+              <ul>
+                <li>Bins dropped at your place</li>
+                <li>Truck sent to collect</li>
+                <li>Haul back to Geelong</li>
+                <li>Weighed, docketed and paid</li>
+              </ul>
+            </div>
+          </div>
           <dl className="hero-facts">
             <div><dt className="price">50%</dt><dd>of the published yard price, paid to you</dd></div>
             <div><dt className="price">7</dt><dd>core metals we buy every time</dd></div>
@@ -38,7 +55,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <p className="label accent">How it works</p>
-          <h2 className="h1">Four steps. That's the whole deal.</h2>
+          <h2 className="h1">Four steps. Only one of them is yours.</h2>
           <Steps />
           <Link href="/how-it-works/" className="text-link">More on how it works</Link>
         </div>
@@ -119,7 +136,7 @@ export default function Home() {
           <Photo name={img.tubs} alt="Sorted scrap metals in separate tubs" />
           <div>
             <p className="label accent">Just got scrap to sell?</p>
-            <h2 className="h1">Take it to your local collector partner.</h2>
+            <h2 className="h1">Take it to your local collector&nbsp;partner.</h2>
             <p className="lead">You don't have to be a partner to cash in a shed clean-out. Find the partner near you, or tell us what you've got.</p>
             <Link href="/sell-scrap/" className="btn btn-outline btn-lg">Sell your scrap</Link>
           </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "How it works", description: "Four st
 export default function Page() {
   return (
     <>
-      <PageHead label="How it works" title="We drop the bin. You fill it. We send the truck. We pay you." lead="A collector partner is the scrap metal person for their town. Here's the deal from start to finish." />
+      <PageHead label="How it works" title="We drop the bin. You fill it. We send the truck. We pay you." lead="You just get the metal together in one place, or have the load ready. We do all the hard work: the bins, the truck and the haul." />
       <section className="section">
         <div className="wrap"><Steps /></div>
       </section>
@@ -32,7 +32,7 @@ export default function Page() {
       <section className="section">
         <div className="wrap two-col">
           <div className="panel">
-            <p className="label accent">What we do</p>
+            <p className="label accent">What we do: the hard work</p>
             <ul className="ticks">
               <li>Supply the bins.</li>
               <li>Send the truck and cover the haul.</li>
@@ -43,7 +43,7 @@ export default function Page() {
             </ul>
           </div>
           <div className="panel">
-            <p className="label accent">What you do</p>
+            <p className="label accent">What you do: get it together</p>
             <ul className="ticks">
               <li>Give us a spot a truck can reach.</li>
               <li>Collect scrap from your town and district.</li>
