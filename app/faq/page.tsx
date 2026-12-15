@@ -16,7 +16,7 @@ const deal: [string, ReactNode][] = [
 ];
 const metals: [string, ReactNode][] = [
   ["Which metals do you take?", "Seven every time: steel, copper, brass, aluminium, stainless, lead and batteries. Other metals are on the other metals page."],
-  ["Do you take car bodies and old vehicles?", "Yes."],
+  ["Do you take car bodies and old vehicles?", "Yes. We take them."],
   ["What about bigger items?", "Yes. We take old vehicles, boats, shipping containers, farm equipment, and wire and cable."],
   ["Do you take gas canisters?", "Yes, as long as they are empty. Gas canisters must be empty before we collect them."],
   ["What don't you take?", "Asbestos and hazardous waste. Keep them out of the bin."],
@@ -28,7 +28,6 @@ const pending: [string, ReactNode][] = [
   ["Do I need a licence or registration?", "Dealing in scrap metal is regulated in Victoria, and a collector partner may need to register as a second-hand dealer. We're getting this confirmed and will tell you exactly what applies before you take any metal."],
   ["Can I pay or be paid in cash?", "Victoria restricts cash for scrap metal. We're confirming how the rules apply to partners and to the people selling to them. Assume no cash until we confirm."],
   ["Are there rules about storing scrap at my place?", "Storing waste metal from other properties can need permission or registration from EPA Victoria, depending on how much you hold. We're confirming what applies to partner sites."],
-  ["How do vehicles and boats need to be prepared?", "The conditions for fluids, tyres, fuel and LPG tanks are being confirmed."],
   ["Which batteries do you take?", "Lead-acid vehicle batteries are the core. Other battery types are being confirmed."],
 ];
 

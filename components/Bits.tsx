@@ -59,7 +59,6 @@ export function BigItems() {
       <p className="label">And the big stuff</p>
       <ul>{bigItems.map((b) => (<li key={b}>{b}</li>))}</ul>
       <p className="small muted"><strong>Gas canisters must be empty.</strong></p>
-      <p className="small muted"><Pending>Conditions pending</Pending> How vehicles and boats need to be prepared is being confirmed. Check with us before you load them.</p>
     </div>
   );
 }
