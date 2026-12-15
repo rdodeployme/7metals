@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, Exclusions, CtaBand, Pending } from "@/components/Bits";
+import { PageHead, Exclusions, BigItems, CtaBand, Pending } from "@/components/Bits";
 
 export const metadata: Metadata = { title: "Other metals", description: "Beyond the seven core metals: other metals and metal items we're often asked about." };
 
 const groups = [
   { title: "Other metals", items: ["Zinc", "Tin", "Nickel and nickel alloys", "Bronze and gunmetal", "Cast iron", "Tungsten carbide tips"] },
   { title: "Mixed items", items: ["Electric motors", "Radiators", "Insulated cable", "Hot water units", "Whitegoods", "Compressors"] },
-  { title: "Farm and workshop", items: ["Farm machinery and implements", "Tanks and troughs", "Fencing wire and star pickets", "Irrigation pipe", "Trailers and ute trays", "Roofing iron"] },
+  { title: "Farm and workshop", items: ["Farm equipment and implements", "Tanks and troughs", "Fencing wire and star pickets", "Irrigation pipe", "Trailers and ute trays", "Roofing iron"] },
 ];
 
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
             ))}
           </div>
           <div className="metals-foot">
-            <p>Most mixed items are made of the seven anyway. See <Link href="/metals/">the 7 metals</Link>.</p>
+            <div><BigItems /><p>Most mixed items are made of the seven anyway. See <Link href="/metals/">the 7 metals</Link>.</p></div>
             <Exclusions />
           </div>
         </div>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, MetalsGrid, Exclusions, CtaBand, Pending } from "@/components/Bits";
+import { PageHead, MetalsGrid, Exclusions, BigItems, CtaBand, Pending } from "@/components/Bits";
 import { ShareCalculator } from "@/components/ShareCalculator";
 import { Photo } from "@/components/Photo";
 import { METALS, img } from "@/lib/content";
 
-export const metadata: Metadata = { title: "The 7 metals", description: "Steel, copper, brass, aluminium, stainless, lead and batteries. The seven metals we buy every time, plus car bodies." };
+export const metadata: Metadata = { title: "The 7 metals", description: "Steel, copper, brass, aluminium, stainless, lead and batteries. The seven metals we buy every time, plus old vehicles, boats, shipping containers, farm equipment, wire and gas canisters." };
 
 export default function Page() {
   return (
@@ -15,7 +15,7 @@ export default function Page() {
         <div className="wrap">
           <MetalsGrid detail />
           <div className="metals-foot">
-            <p>Not sure what you've got? <Link href="/other-metals/">See other metals</Link> or send us a photo when you apply.</p>
+            <p>Not sure what you've got? <Link href="/other-metals/">See other metals</Link> or tell us about it when you apply.</p>
             <Exclusions />
           </div>
         </div>
@@ -45,10 +45,10 @@ export default function Page() {
         <div className="wrap split">
           <Photo name={img.car} alt="An old car body and a stack of batteries in a paddock" />
           <div>
-            <p className="label accent">Car bodies</p>
-            <h2 className="h1">Yes, we take car bodies.</h2>
-            <p className="lead">Paddock bombs, wrecks and shells all count as steel on the docket.</p>
-            <p><Pending /> How car bodies need to be prepared (fluids, tyres and LPG tanks) is being confirmed and will be listed here.</p>
+            <p className="label accent">The big stuff</p>
+            <h2 className="h1">Old vehicles, boats, containers. Yes.</h2>
+            <p className="lead">If it's mostly metal and too big for the ute, we still want it. Paddock bombs, old boats, shipping containers, farm equipment, wire and gas canisters.</p>
+            <BigItems />
           </div>
         </div>
       </section>

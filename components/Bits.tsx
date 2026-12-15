@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { METALS, metalInfo, steps, exclusions } from "@/lib/content";
+import { METALS, metalInfo, steps, exclusions, bigItems } from "@/lib/content";
 import { MetalIcon } from "./MetalIcon";
 
 export function Pending({ children = "Pending confirmation" }: { children?: ReactNode }) {
@@ -50,6 +50,16 @@ export function MetalsGrid({ detail = false }: { detail?: boolean }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function BigItems() {
+  return (
+    <div className="big-items">
+      <p className="label">And the big stuff</p>
+      <ul>{bigItems.map((b) => (<li key={b}>{b}</li>))}</ul>
+      <p className="small muted"><Pending>Conditions pending</Pending> How some items need to be prepared, such as gas canisters and vehicles, is being confirmed. Check with us before you load them.</p>
+    </div>
   );
 }
 

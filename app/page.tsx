@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { Steps, MetalsGrid, Exclusions, CtaBand } from "@/components/Bits";
+import { Steps, MetalsGrid, Exclusions, BigItems, CtaBand } from "@/components/Bits";
 import { ShareCalculator } from "@/components/ShareCalculator";
 import { img } from "@/lib/content";
 import { brand } from "@/site.config";
@@ -67,7 +67,7 @@ export default function Home() {
           <h2 className="h1">The seven we buy every time.</h2>
           <MetalsGrid />
           <div className="metals-foot">
-            <p>Car bodies too. Got something else? <Link href="/other-metals/">See other metals</Link>.</p>
+            <div><BigItems /><p>Got something else? <Link href="/other-metals/">See other metals</Link>.</p></div>
             <Exclusions />
           </div>
         </div>

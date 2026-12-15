@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, MetalsGrid, Exclusions, Pending } from "@/components/Bits";
+import { PageHead, MetalsGrid, Exclusions, BigItems, Pending } from "@/components/Bits";
 import { ApplyForm } from "@/components/ApplyForm";
 
 export const metadata: Metadata = { title: "Sell your scrap", description: "Got scrap metal in the shed or paddock? Take it to your local collector partner, or tell us what you've got." };
@@ -14,7 +14,7 @@ export default function Page() {
           <ol className="steps three">
             <li className="step"><span className="step-num">01</span><h3 className="h3">Sort what you can</h3><p>Keep copper, brass and aluminium apart from steel. Sorted metal is worth more than a mixed pile.</p></li>
             <li className="step"><span className="step-num">02</span><h3 className="h3">Find your local partner</h3><p>Check <Link href="/map/">the map</Link> for your town. No partner yet? Use the form below.</p></li>
-            <li className="step"><span className="step-num">03</span><h3 className="h3">Drop it off or get it picked up</h3><p>Your partner takes it from there. Big load or a car body? Tell us and we'll work out the truck.</p></li>
+            <li className="step"><span className="step-num">03</span><h3 className="h3">Drop it off or get it picked up</h3><p>Your partner takes it from there. Big load, an old vehicle or a container? Tell us and we'll work out the truck.</p></li>
           </ol>
           <p><Pending>Partner network opening</Pending> We're signing up collector partners now, so your town may not have one yet. Send the form and we'll point you to the nearest one as they come on.</p>
         </div>
@@ -22,10 +22,10 @@ export default function Page() {
       <section className="section band-raised">
         <div className="wrap">
           <p className="label accent">What we take</p>
-          <h2 className="h1">The seven, plus car bodies.</h2>
+          <h2 className="h1">The seven, plus the big stuff.</h2>
           <MetalsGrid />
           <div className="metals-foot">
-            <p>Something else? <Link href="/other-metals/">See other metals</Link>.</p>
+            <div><BigItems /><p>Something else? <Link href="/other-metals/">See other metals</Link>.</p></div>
             <Exclusions />
           </div>
         </div>

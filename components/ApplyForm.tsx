@@ -94,7 +94,7 @@ export function ApplyForm({ kind }: { kind: "partner" | "seller" }) {
         <fieldset className="field">
           <legend>What metal have you got? <em>(tick any)</em></legend>
           <div className="choices">
-            {[...METALS, "car body", "something else"].map((o) => (
+            {[...METALS, "old vehicle", "boat", "shipping container", "farm equipment", "wire", "gas canisters", "something else"].map((o) => (
               <label key={o} className="choice"><input type="checkbox" name="metals" value={o} /><span>{o[0].toUpperCase() + o.slice(1)}</span></label>
             ))}
           </div>

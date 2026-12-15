@@ -48,7 +48,7 @@ export default function Page() {
               <li>Give us a spot a truck can reach.</li>
               <li>Collect scrap from your town and district.</li>
               <li>Keep the seven metals apart. Sorted metal pays better than mixed.</li>
-              <li>Keep out what we don't take: asbestos, gas cylinders, hazardous waste.</li>
+              <li>Keep out what we don't take: asbestos and hazardous waste.</li>
               <li>Sell your scrap only to us.</li>
               <li>Tell us when there's a load.</li>
             </ul>

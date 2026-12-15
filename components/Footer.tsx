@@ -26,7 +26,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-base">
-        <p className="data">No asbestos. No gas cylinders. No hazardous waste.</p>
+        <p className="data">No asbestos. No hazardous waste.</p>
         <p className="data">© {new Date().getFullYear()} {brand.name}. Open 7 days.</p>
       </div>
     </footer>

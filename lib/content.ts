@@ -18,7 +18,10 @@ export const steps = [
   { title: "We pay you", body: "You get 50% of the published yard price for each metal on the docket. Same deal on every load." },
 ];
 
-export const exclusions = ["Asbestos", "Gas cylinders", "Hazardous waste"];
+export const exclusions = ["Asbestos", "Hazardous waste"];
+
+// Bigger items we take on top of the seven metals.
+export const bigItems = ["Old vehicles and car bodies", "Boats", "Shipping containers", "Farm equipment", "Wire and cable", "Gas canisters"];
 
 export const img = {
   hero: "hero-bin-pickup-farm-shed",
