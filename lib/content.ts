@@ -14,7 +14,7 @@ export const metalInfo: Record<Metal, { blurb: string; examples: string }> = {
 export const steps = [
   { title: "We drop the bin", body: "Put your hand up for your area. We bring the bins to your place and set them where a truck can reach." },
   { title: "You fill it", body: "This is your only job. Get the metal together in one place: locals bring it to you, or you do your own runs. Keep the seven metals apart as you go." },
-  { title: "We send the truck", body: "Bin full, or a load stored and ready? Tell us. We send the truck, take it away and weigh it, metal by metal." },
+  { title: "We send the truck", body: "Bin full, or a load stored and ready? Tell us. We send the truck, load it, take it away and weigh it, metal by metal." },
   { title: "We pay you", body: "You get 50% of the published yard price for each metal on the docket. Same deal on every load." },
 ];
 

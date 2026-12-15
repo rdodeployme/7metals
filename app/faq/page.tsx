@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "FAQ and compliance", description: "S
 const deal: [string, ReactNode][] = [
   ["What is a collector partner?", "The local person or business that gathers scrap metal for their town and district. We drop you bins, or send a truck for what you've stored. You're not running a yard for us and you're not buying a franchise."],
   ["How much do I get paid?", "50% of the published yard price for each metal, on every load. Steel is paid on the steel price, copper on the copper price, and so on."],
-  ["What does it cost me to start?", "We supply the bins and send the truck. You bring the space, your time and your local contacts."],
+  ["What does it cost me to start?", "We supply the bins, send the truck and do the loading. You bring the space, your time and your local contacts."],
   ["Can I sell to other scrap buyers as well?", "No. Collector partners sell their scrap only to us. That's what makes it worth us supplying bins and sending a truck to your town."],
   ["How do I collect the metal?", "However suits you. Locals can drop it at your place, or you can do your own runs around the district, or both."],
   ["What do I need?", "Room for a bin or a stockpile, a spot a truck can get in and out of, and ideally a ute or trailer."],

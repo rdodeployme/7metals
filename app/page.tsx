@@ -15,7 +15,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="label accent">Collector partners wanted · Regional Victoria</p>
             <h1 className="display hero-title"><span>We drop the bin.</span> <span>You fill it.</span> <span className="accent">We pay you.</span></h1>
-            <p className="lead"><strong>You just get the metal together. We do all the hard work.</strong> Our bins, our truck, our haul. You get half the published yard price on every load.</p>
+            <p className="lead"><strong>You just get the metal together. We do all the hard work.</strong> Our bins, our truck, our loading, our haul. You get half the published yard price on every load.</p>
             <div className="btn-row">
               <Link href="/apply/" className="btn btn-primary btn-lg">Become a collector partner</Link>
               <Link href="/how-it-works/" className="btn btn-ghost btn-lg">See how it works</Link>
@@ -37,7 +37,7 @@ export default function Home() {
               <p className="part-title">Everything else.</p>
               <ul>
                 <li>Bins dropped at your place</li>
-                <li>Truck sent to collect</li>
+                <li>Truck sent, and we load it</li>
                 <li>Haul back to Geelong</li>
                 <li>Weighed, docketed and paid</li>
               </ul>
@@ -69,7 +69,7 @@ export default function Home() {
             <p className="lead">Every metal has a published yard price. You get {brand.share}% of it for whatever is on the docket. No haggling at the gate and no guessing what the load was worth.</p>
             <ul className="ticks">
               <li>We supply the bins.</li>
-              <li>We send the truck and cover the haul.</li>
+              <li>We send the truck, do the loading and cover the haul.</li>
               <li>Each metal is weighed and paid on its own price.</li>
               <li>You sell your scrap only to us. That's the deal that makes the truck worth sending.</li>
             </ul>
