@@ -1,8 +1,23 @@
-import { asset, brand } from "@/site.config";
+import { asset } from "@/site.config";
 
-// The only place the logo file is chosen. It follows brand.name in site.config.ts.
+// Both lockups are rendered; CSS shows the one that matches <html data-name>, which the
+// name switch sets (see components/NameSwitch.tsx). The default follows brand.name in site.config.ts.
+const lockups = [
+  { name: "7metals", cls: "n7", ratio: 580 / 166 },
+  { name: "sevenmetals", cls: "nseven", ratio: 914 / 166 },
+] as const;
+
 export function Logo({ tone = "reversed", height = 44 }: { tone?: "reversed" | "colour"; height?: number }) {
-  const file = `${brand.name}-logo-${tone === "reversed" ? "colour-reversed" : "colour"}.svg`;
-  const ratio = brand.name === "7metals" ? 580 / 166 : 914 / 166;
-  return <img className="logo" src={asset(`/brand/logos/${file}`)} alt={brand.name} height={height} width={Math.round(height * ratio)} />;
+  return (
+    <>
+      {lockups.map((l) => (
+        <img key={l.name} className={`logo ${l.cls}`} src={asset(`/brand/logos/${l.name}-logo-${tone === "reversed" ? "colour-reversed" : "colour"}.svg`)} alt={l.name} height={height} width={Math.round(height * l.ratio)} />
+      ))}
+    </>
+  );
+}
+
+// The brand name in running text. Follows the name switch.
+export function BrandName() {
+  return (<><span className="n7">7metals</span><span className="nseven">sevenmetals</span></>);
 }

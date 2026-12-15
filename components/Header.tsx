@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { NameSwitch } from "./NameSwitch";
 
 const nav = [
   { href: "/how-it-works/", label: "How it works" },
@@ -27,6 +28,7 @@ export function Header() {
   const [proj, setProj] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const brief = !!path?.startsWith("/richard"); // the brief for Richard never shows the internal Project menu
   useEffect(() => { setOpen(false); setProj(false); }, [path]);
   useEffect(() => {
     if (!proj) return;
@@ -36,19 +38,20 @@ export function Header() {
   }, [proj]);
   return (
     <header className="site-header">
+      <div className="name-bar"><div className="wrap"><NameSwitch /></div></div>
       <div className="wrap header-row">
         <Link href="/" className="logo-link" aria-label="Home"><Logo height={40} /></Link>
         <nav className={`main-nav${open ? " open" : ""}`} aria-label="Main">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className={path?.startsWith(n.href.slice(0, -1)) ? "active" : ""}>{n.label}</Link>
           ))}
-          <div className={`proj${proj ? " open" : ""}`}>
+          {!brief && <div className={`proj${proj ? " open" : ""}`}>
             <button type="button" className="proj-btn" aria-expanded={proj} aria-controls="proj-menu" onClick={() => setProj(!proj)}>Project <span aria-hidden="true">▾</span></button>
             <div className="proj-menu" id="proj-menu">
               <p className="label">Project docs · private</p>
               {project.map((p) => (<a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>))}
             </div>
-          </div>
+          </div>}
           <Link href="/apply/" className="btn btn-primary nav-cta">Become a collector partner</Link>
         </nav>
         <button className="menu-btn" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>

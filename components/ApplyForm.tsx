@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import towns from "@/data/towns.json";
 import { METALS } from "@/lib/content";
 import { brand } from "@/site.config";
+import { BrandName } from "./Logo";
 
 type Status = "idle" | "sending" | "sent" | "preview" | "error";
 
@@ -105,7 +106,7 @@ export function ApplyForm({ kind }: { kind: "partner" | "seller" }) {
       <button className="btn btn-primary btn-lg" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending" : partner ? "Send my application" : "Send my enquiry"}
       </button>
-      <p className="small muted">We only use your details to contact you about {brand.name}.</p>
+      <p className="small muted">We only use your details to contact you about <BrandName />.</p>
     </form>
   );
 }

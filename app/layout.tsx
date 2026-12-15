@@ -18,9 +18,18 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#14171A", width: "device-width", initialScale: 1 };
 
+// Name preview: applies the visitor's saved choice of name before first paint and keeps the tab title in step.
+const nameScript = `(function(){var d=document,e=d.documentElement,k="brand-name",o=["7metals","sevenmetals"];
+function cur(){return e.dataset.name||"${brand.name}"}
+function fix(){var n=cur(),w=n===o[0]?o[1]:o[0];if(d.title.indexOf(w)>-1)d.title=d.title.split(w).join(n)}
+try{var s=localStorage.getItem(k);if(o.indexOf(s)>-1)e.dataset.name=s}catch(x){}
+var m=new MutationObserver(fix);m.observe(d.head,{subtree:true,childList:true,characterData:true});m.observe(e,{attributes:true,attributeFilter:["data-name"]});
+d.addEventListener("DOMContentLoaded",fix)})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={`${archivo.variable} ${mono.variable}`}>
+    <html lang="en-AU" data-name={brand.name} suppressHydrationWarning className={`${archivo.variable} ${mono.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: nameScript }} /></head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

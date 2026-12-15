@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
+import { Logo, BrandName } from "./Logo";
 import { brand } from "@/site.config";
 
 export function Footer() {
@@ -27,7 +27,7 @@ export function Footer() {
       </div>
       <div className="wrap footer-base">
         <p className="data">No asbestos. No hazardous waste.</p>
-        <p className="data">© {new Date().getFullYear()} {brand.name}. Open 7 days.</p>
+        <p className="data">© {new Date().getFullYear()} <BrandName />. Open 7 days.</p>
       </div>
     </footer>
   );
