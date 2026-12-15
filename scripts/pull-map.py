@@ -4,7 +4,12 @@
 # Scores, hold reasons and competitor data are left out.
 import json, sys
 src = sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/map/"
-towns = [t for t in json.load(open(src + "/towns.json")) if t.get("site_tier")]
+# Kept on the public map by decision even though the data has them on hold.
+KEEP = {"Colac": "launch"}
+all_towns = json.load(open(src + "/towns.json"))
+for t in all_towns:
+    if t["name"] in KEEP: t["site_tier"] = KEEP[t["name"]]
+towns = [t for t in all_towns if t.get("site_tier")]
 keep = {t["name"]: t for t in towns}
 json.dump([{"name": t["name"], "lat": t["lat"], "lon": t["lon"], "lga": t["lga"], "road_km": t["road_km"], "tier": t["site_tier"], "run": t.get("run")} for t in towns], open("data/towns.json", "w"))
 runs = []

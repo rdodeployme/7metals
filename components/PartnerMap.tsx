@@ -42,7 +42,7 @@ export function PartnerMap() {
       }).addTo(m);
       // Stages are by road distance (100 / 200 / 300 km). Roads wind, so the guide rings are drawn at the
       // straight-line distance that separates the stages in the data, to keep rings and town labels consistent.
-      [[94, "#FF5A1F", 2.5], [155.5, "#14171A", 1.5], [250, "#6F7983", 1]].forEach(([km, color, weight]) => {
+      [[94, "#FF5A1F", 2.5], [175, "#14171A", 1.5], [250, "#6F7983", 1]].forEach(([km, color, weight]) => {
         L.circle(GEELONG, { radius: (km as number) * 1000, color: color as string, weight: weight as number, dashArray: km === 94 ? undefined : "6 6", fill: false, interactive: false }).addTo(m);
       });
       runs.forEach((r) => L.polyline(r.path as [number, number][], { color: r.launch_stops > 0 ? "#FF5A1F" : "#6F7983", weight: r.launch_stops > 0 ? 3 : 1.5, opacity: r.launch_stops > 0 ? 0.9 : 0.6, interactive: false }).addTo(m));
