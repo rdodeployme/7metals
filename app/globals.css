@@ -322,6 +322,7 @@ p a, .town-empty a { color: var(--accent-text); text-underline-offset: 3px; }
 .pin-launch polygon { fill: var(--accent); }
 .pin-phase2 polygon { fill: var(--ink); stroke: #fff; }
 .pin-later polygon { fill: #fff; stroke: var(--steel); }
+.pin-interest polygon { fill: var(--galv); stroke: var(--steel); }
 .chip.on .pin-phase2 polygon { stroke: #fff; }
 .leaflet-marker-icon .pin { filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); cursor: pointer; }
 .pin-home { transform: translate(-50%, -50%); display: inline-block; background: var(--ink); color: #fff; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; padding: 5px 7px; white-space: nowrap; }

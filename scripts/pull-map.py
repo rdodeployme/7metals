@@ -9,12 +9,15 @@ KEEP = {"Colac": "launch"}
 all_towns = json.load(open(src + "/towns.json"))
 for t in all_towns:
     if t["name"] in KEEP: t["site_tier"] = KEEP[t["name"]]
+# On-hold towns inside 300 km are shown as "interest" (register interest only), never as recruiting.
+for t in all_towns:
+    if not t.get("site_tier") and t["tier"] != "beyond": t["site_tier"] = "interest"
 towns = [t for t in all_towns if t.get("site_tier")]
 keep = {t["name"]: t for t in towns}
 json.dump([{"name": t["name"], "lat": t["lat"], "lon": t["lon"], "lga": t["lga"], "road_km": t["road_km"], "tier": t["site_tier"], "run": t.get("run")} for t in towns], open("data/towns.json", "w"))
 runs = []
 for r in json.load(open(src + "/runs.json")):
-    stops = [s for s in r["stops"] if s in keep]
+    stops = [s for s in r["stops"] if s in keep and keep[s]["site_tier"] != "interest"]
     if not stops: continue
     home = r["path"][0]
     path = [home] + [[keep[s]["lat"], keep[s]["lon"]] for s in stops] + ([home] if r.get("pilot") else [])

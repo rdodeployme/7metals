@@ -6,11 +6,12 @@ import towns from "@/data/towns.json";
 import runs from "@/data/runs.json";
 import { basePath } from "@/site.config";
 
-type Tier = "launch" | "phase2" | "later";
+type Tier = "launch" | "phase2" | "later" | "interest";
 const tiers: Record<Tier, { label: string; short: string }> = {
   launch: { label: "Recruiting now", short: "Pilot" },
   phase2: { label: "Next", short: "Next" },
   later: { label: "Later", short: "Later" },
+  interest: { label: "Register interest", short: "Interest" },
 };
 const GEELONG: [number, number] = [-38.105, 144.36];
 const HEPT = "50,0 89.1,18.8 98.8,61.1 71.7,95.1 28.3,95.1 1.3,61.1 10.9,18.8";
@@ -48,7 +49,7 @@ export function PartnerMap() {
       runs.forEach((r) => L.polyline(r.path as [number, number][], { color: r.launch_stops > 0 ? "#FF5A1F" : "#6F7983", weight: r.launch_stops > 0 ? 3 : 1.5, opacity: r.launch_stops > 0 ? 0.9 : 0.6, interactive: false }).addTo(m));
       L.marker(GEELONG, { icon: L.divIcon({ className: "", html: '<div class="pin-home">GEELONG</div>', iconSize: [0, 0] }), interactive: false }).addTo(m);
       towns.forEach((t) => {
-        const size = t.tier === "launch" ? 30 : t.tier === "phase2" ? 22 : 16;
+        const size = t.tier === "launch" ? 30 : t.tier === "phase2" ? 22 : t.tier === "later" ? 16 : 13;
         const icon = L.divIcon({
           className: "",
           html: `<svg class="pin pin-${t.tier}" viewBox="-4 -4 108 104" width="${size}" height="${size}"><polygon points="${HEPT}"/></svg>`,
@@ -60,7 +61,7 @@ export function PartnerMap() {
         );
         markers.current[t.name] = mk;
       });
-      m.fitBounds(L.latLngBounds(towns.filter((t) => t.tier !== "later").map((t) => [t.lat, t.lon] as [number, number])).pad(0.12));
+      m.fitBounds(L.latLngBounds(towns.filter((t) => t.road_km <= 200).map((t) => [t.lat, t.lon] as [number, number])).pad(0.08));
     })();
     return () => { dead = true; map.current?.remove(); map.current = null; };
   }, []);
@@ -84,7 +85,7 @@ export function PartnerMap() {
     <div className="map-shell">
       <div className="map-side">
         <div className="chips" role="group" aria-label="Filter towns">
-          {(["all", "launch", "phase2", "later"] as const).map((f) => (
+          {(["all", "launch", "phase2", "later", "interest"] as const).map((f) => (
             <button key={f} className={`chip${filter === f ? " on" : ""}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f !== "all" && <svg className={`pin pin-${f}`} viewBox="-4 -4 108 104" width="14" height="14"><polygon points={HEPT} /></svg>}
               {f === "all" ? `All ${towns.length}` : `${tiers[f].label} (${towns.filter((t) => t.tier === f).length})`}
