@@ -14,7 +14,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="label accent">Collector partners wanted · Regional Victoria</p>
-            <h1 className="display">We drop the bin.<br />You fill it.<br /><span className="accent">We pay you.</span></h1>
+            <h1 className="display hero-title"><span>We drop the bin.</span> <span>You fill it.</span> <span className="accent">We pay you.</span></h1>
             <p className="lead">Turn your town's scrap metal into a second income. We supply the bins and send the truck. You get half the published yard price on every load.</p>
             <div className="btn-row">
               <Link href="/apply/" className="btn btn-primary btn-lg">Become a collector partner</Link>
