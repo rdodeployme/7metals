@@ -78,9 +78,26 @@ p a, .town-empty a { color: var(--accent-text); text-underline-offset: 3px; }
 .main-nav a.active:not(.btn) { color: var(--accent); }
 .menu-btn { width: 48px; height: 48px; background: none; border: 1px solid var(--iron); border-radius: 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; }
 .menu-btn span { width: 20px; height: 2px; background: var(--zinc); }
-.main-nav.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--forge); padding: 8px 20px 24px; border-bottom: 1px solid var(--iron); }
+.main-nav.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--forge); padding: 8px 20px 24px; border-bottom: 1px solid var(--iron); max-height: calc(100dvh - 68px); overflow-y: auto; }
 .main-nav.open a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--iron); font-size: 18px; }
 .main-nav.open .btn { margin-top: 20px; }
+.proj { position: relative; }
+.proj-btn { background: none; border: 0; color: inherit; font: 600 15px/1 var(--font-sans); cursor: pointer; padding: 0; display: none; }
+.proj-menu .label { color: #A5AEB6; }
+.proj-menu a { font-size: 15px; }
+.main-nav.open .proj-menu { display: grid; padding-top: 20px; }
+.main-nav.open .proj-menu a { padding: 12px 0; border-bottom: 1px solid var(--iron); font-size: 16px; font-weight: 600; }
+.main-nav.open .proj-menu .label { margin-bottom: 6px; }
+@media (min-width: 1020px) {
+  .proj-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+  .proj-btn:hover, .proj.open .proj-btn { color: var(--accent); }
+  .proj-menu { display: none; position: absolute; right: 0; top: calc(100% + 12px); min-width: 250px; background: var(--forge); border: 1px solid var(--steel); padding: 14px 0 8px; z-index: 10; }
+  .proj.open .proj-menu { display: block; }
+  .proj-menu .label { padding: 0 18px 10px; border-bottom: 1px solid var(--iron); }
+  .proj-menu a { display: block; padding: 11px 18px; }
+  .proj-menu a:hover { background: var(--iron); }
+  .main-nav { gap: 22px !important; }
+}
 @media (min-width: 1020px) {
   .menu-btn { display: none; }
   .main-nav { display: flex; align-items: center; gap: 28px; }

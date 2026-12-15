@@ -12,10 +12,28 @@ const nav = [
   { href: "/faq/", label: "FAQ" },
 ];
 
+// Internal project documents. Private: they only open for the signed-in owner. Remove this menu at launch.
+const project = [
+  { href: "https://claude.ai/artifact/1NPbJwpejW4ZLdPRWHFKk2", label: "Brand guide" },
+  { href: "https://claude.ai/artifact/VqSCbY2aSA1je8EeYe7Duk", label: "Launch map" },
+  { href: "https://claude.ai/artifact/E1jGnftC5zWBuE8DtfuZXN", label: "Detailed map" },
+  { href: "https://claude.ai/artifact/LH3hypUUSJKGP7w3VKnKJ1", label: "Prospects" },
+  { href: "https://claude.ai/artifact/9vWrfcukMQ8PopDbJ5eY19", label: "Pilot pack" },
+  { href: "https://claude.ai/artifact/U1BhbfEKiwx7aYu9xCZeQt", label: "Recruitment marketing" },
+  { href: "https://claude.ai/artifact/N5oTXtyeCZ9X4h7PQnWsGm", label: "Paperwork" },
+];
+
 export function Header() {
+  const [proj, setProj] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => { setOpen(false); setProj(false); }, [path]);
+  useEffect(() => {
+    if (!proj) return;
+    const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as HTMLElement).closest(".proj")) setProj(false); };
+    document.addEventListener("click", close); document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
+  }, [proj]);
   return (
     <header className="site-header">
       <div className="wrap header-row">
@@ -24,6 +42,13 @@ export function Header() {
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className={path?.startsWith(n.href.slice(0, -1)) ? "active" : ""}>{n.label}</Link>
           ))}
+          <div className={`proj${proj ? " open" : ""}`}>
+            <button type="button" className="proj-btn" aria-expanded={proj} aria-controls="proj-menu" onClick={() => setProj(!proj)}>Project <span aria-hidden="true">▾</span></button>
+            <div className="proj-menu" id="proj-menu">
+              <p className="label">Project docs · private</p>
+              {project.map((p) => (<a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>))}
+            </div>
+          </div>
           <Link href="/apply/" className="btn btn-primary nav-cta">Become a collector partner</Link>
         </nav>
         <button className="menu-btn" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>
