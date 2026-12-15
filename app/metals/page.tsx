@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, MetalsGrid, Exclusions, BigItems, CtaBand, Pending } from "@/components/Bits";
+import { PageHead, MetalsGrid, Exclusions, BigItems, CtaBand } from "@/components/Bits";
 import { ShareCalculator } from "@/components/ShareCalculator";
 import { Photo } from "@/components/Photo";
 import { METALS, img } from "@/lib/content";
@@ -24,19 +24,19 @@ export default function Page() {
       <section className="section band-raised">
         <div className="wrap">
           <p className="label accent">Rates</p>
-          <h2 className="h1">Published price in. Half to you.</h2>
-          <p className="lead narrow">Scrap prices move with the market, so we publish the yard price for each metal and pay partners 50% of it. <Pending>Prices not yet published</Pending></p>
+          <h2 className="h1">Steel pays 50%. The rest we agree with you.</h2>
+          <p className="lead narrow">Scrap prices move with the market. On steel, partners get 50% of the yard price at the time. On copper, brass, aluminium and the other metals, we agree the rate with you.</p>
           <div className="table-wrap">
             <table className="rates">
-              <thead><tr><th>Metal</th><th>Published yard price</th><th>Partner share</th></tr></thead>
+              <thead><tr><th>Metal</th><th>What you get</th></tr></thead>
               <tbody>
                 {METALS.map((m) => (
-                  <tr key={m}><td><span className="metal-dot" style={{ background: `var(--metal-${m})` }} />{m[0].toUpperCase() + m.slice(1)}</td><td className="data">To be published</td><td className="data strong">50%</td></tr>
+                  <tr key={m}><td><span className="metal-dot" style={{ background: `var(--metal-${m})` }} />{m[0].toUpperCase() + m.slice(1)}</td><td className={`data${m === "steel" ? " strong" : ""}`}>{m === "steel" ? "50% of the yard price" : "Rate agreed with you"}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="small muted">Indicative layout only. No prices are shown until the first rates are published. Prices are per tonne or per kilogram by metal and change with the market.</p>
+          <p className="small muted">Indicative only. No dollar prices are shown here because yard prices change with the market. Ask us for the current steel price when you apply.</p>
           <div className="calc-wrap"><ShareCalculator /></div>
         </div>
       </section>

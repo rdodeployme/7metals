@@ -15,7 +15,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="label accent">Collector partners wanted · Regional Victoria</p>
             <h1 className="display hero-title"><span>We drop the bin.</span> <span>You fill it.</span> <span className="accent">We pay you.</span></h1>
-            <p className="lead"><strong>You just get the metal together. We do all the hard work.</strong> Our bins, our truck, our loading, our haul. You get half the published yard price on every load.</p>
+            <p className="lead"><strong>You just get the metal together. We do all the hard work.</strong> Our bins, our truck, our loading, our haul. You get half the yard price on steel, and a rate we agree with you on everything else.</p>
             <div className="btn-row">
               <Link href="/apply/" className="btn btn-primary btn-lg">Become a collector partner</Link>
               <Link href="/how-it-works/" className="btn btn-ghost btn-lg">See how it works</Link>
@@ -44,7 +44,7 @@ export default function Home() {
             </div>
           </div>
           <dl className="hero-facts">
-            <div><dt className="price">50%</dt><dd>of the published yard price, paid to you</dd></div>
+            <div><dt className="price">50%</dt><dd>of the yard price on steel, paid to you</dd></div>
             <div><dt className="price">7</dt><dd>core metals we buy every time</dd></div>
             <div><dt className="price">7</dt><dd>days a week we're open</dd></div>
             <div><dt className="price">$0</dt><dd>for the bins. We supply them</dd></div>
@@ -65,12 +65,12 @@ export default function Home() {
         <div className="wrap split">
           <div>
             <p className="label accent">What you earn</p>
-            <h2 className="h1">Half the yard price. All of the pick-up handled.</h2>
-            <p className="lead">Every metal has a published yard price. You get {brand.share}% of it for whatever is on the docket. No haggling at the gate and no guessing what the load was worth.</p>
+            <h2 className="h1">Half the steel price. All of the pick-up handled.</h2>
+            <p className="lead">Steel is most of every load, and you get {brand.share}% of the yard price for it. Copper, brass, aluminium and the other metals are worth more, so we agree those rates with you.</p>
             <ul className="ticks">
               <li>We supply the bins.</li>
               <li>We send the truck, do the loading and cover the haul.</li>
-              <li>Each metal is weighed and paid on its own price.</li>
+              <li>Each metal is weighed and paid on its own rate.</li>
               <li>You sell your scrap only to us. That's the deal that makes the truck worth sending.</li>
             </ul>
           </div>

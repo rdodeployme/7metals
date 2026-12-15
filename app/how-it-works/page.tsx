@@ -4,7 +4,7 @@ import { PageHead, Steps, CtaBand, Pending } from "@/components/Bits";
 import { Photo } from "@/components/Photo";
 import { img } from "@/lib/content";
 
-export const metadata: Metadata = { title: "How it works", description: "Four steps: we drop the bin, you fill it, we send the truck, we pay you 50% of the published yard price." };
+export const metadata: Metadata = { title: "How it works", description: "Four steps: we drop the bin, you fill it, we send the truck, we pay you 50% of the yard price on steel, and agreed rates on other metals." };
 
 export default function Page() {
   return (
@@ -38,8 +38,8 @@ export default function Page() {
               <li>Send the truck and do the loading.</li>
               <li>Cover the haul.</li>
               <li>Weigh each metal and give you the docket.</li>
-              <li>Publish the yard price for each metal.</li>
-              <li>Pay you 50% of that price.</li>
+              <li>Pay you 50% of the yard price on steel.</li>
+              <li>Agree a rate with you on the other metals.</li>
               <li>Work 7 days.</li>
             </ul>
           </div>
@@ -62,7 +62,7 @@ export default function Page() {
           <div>
             <p className="label accent">The docket</p>
             <h2 className="h1">Every load weighed. Every metal priced on its own.</h2>
-            <p className="lead">Steel is weighed as steel and copper as copper. Your docket lists each metal, its weight and the published price, so you can check the sum yourself.</p>
+            <p className="lead">Steel is weighed as steel and copper as copper. Your docket lists each metal, its weight and its rate, so you can check the sum yourself.</p>
             <p><Pending>Being finalised</Pending> Payment timing, minimum load sizes and pick-up turnaround are set out in the partner agreement before you start. See the <Link href="/faq/">FAQ</Link>.</p>
           </div>
           <Photo name={img.docket} alt="A driver and partner checking a weigh docket in a farm driveway" />

@@ -14,7 +14,8 @@ export default function Page() {
           <aside className="panel aside">
             <p className="label accent">The deal</p>
             <ul className="ticks">
-              <li>50% of the published yard price, per metal.</li>
+              <li>50% of the yard price on steel.</li>
+              <li>Other metals at rates agreed with you.</li>
               <li>We supply the bins.</li>
               <li>We send the truck.</li>
               <li>You sell only to us.</li>

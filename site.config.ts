@@ -13,7 +13,7 @@ const env = process.env.NEXT_PUBLIC_BRAND_NAME;
 export const brand = {
   name: (env === "sevenmetals" || env === "7metals" ? env : NAME) as "7metals" | "sevenmetals",
   tagline: "Seven metals. Seven days.",
-  share: 50, // partner share of the published yard price, per cent
+  share: 50, // partner share of the yard price on steel, per cent (other metals are negotiable)
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || FORM_ENDPOINT,
 };
 
