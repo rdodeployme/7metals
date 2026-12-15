@@ -1,0 +1,79 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { METALS, metalInfo, steps, exclusions } from "@/lib/content";
+import { MetalIcon } from "./MetalIcon";
+
+export function Pending({ children = "Pending confirmation" }: { children?: ReactNode }) {
+  return <span className="pending">{children}</span>;
+}
+
+export function PageHead({ label, title, lead }: { label: string; title: string; lead?: ReactNode }) {
+  return (
+    <section className="band-forge page-head">
+      <div className="wrap">
+        <p className="label accent">{label}</p>
+        <h1 className="h1">{title}</h1>
+        {lead && <p className="lead head-lead">{lead}</p>}
+      </div>
+    </section>
+  );
+}
+
+export function Steps() {
+  return (
+    <ol className="steps">
+      {steps.map((s, i) => (
+        <li key={s.title} className="step">
+          <span className="step-num">0{i + 1}</span>
+          <h3 className="h3">{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function MetalsGrid({ detail = false }: { detail?: boolean }) {
+  return (
+    <ul className={`metals-grid${detail ? " detail" : ""}`}>
+      {METALS.map((m, i) => (
+        <li key={m} className="metal-card">
+          <span className="metal-chip" style={{ background: `var(--metal-${m})` }} />
+          <MetalIcon metal={m} size={detail ? 56 : 44} />
+          <p className="label">0{i + 1} / {m}</p>
+          {detail && (
+            <>
+              <p className="metal-blurb">{metalInfo[m].blurb}</p>
+              <p className="small muted">{metalInfo[m].examples}</p>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Exclusions() {
+  return (
+    <div className="exclusions">
+      <p className="label">We don't take</p>
+      <ul>
+        {exclusions.map((e) => (<li key={e}><span className="x" aria-hidden="true">×</span>{e}</li>))}
+      </ul>
+    </div>
+  );
+}
+
+export function CtaBand({ title = "Want the bin in your town?", body = "Tell us where you are and what space you've got. We'll come back to you about your area." }: { title?: string; body?: string }) {
+  return (
+    <section className="band-accent">
+      <div className="wrap cta-row">
+        <div>
+          <h2 className="h1">{title}</h2>
+          <p className="lead">{body}</p>
+        </div>
+        <Link href="/apply/" className="btn btn-ink btn-lg">Become a collector partner</Link>
+      </div>
+    </section>
+  );
+}
