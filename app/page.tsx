@@ -123,7 +123,7 @@ export default function Home() {
         <div className="wrap split reverse">
           <div>
             <p className="label accent">Where</p>
-            <h2 className="h1">Within about 300&nbsp;km of Geelong.</h2>
+            <h2 className="h1">Within about 200&nbsp;km of Geelong.</h2>
             <p className="lead">We're lining up collector partners town by town, starting in the south-west. Find your town on the map and put your hand up for it.</p>
             <Link href="/map/" className="btn btn-outline btn-lg">Open the map</Link>
           </div>

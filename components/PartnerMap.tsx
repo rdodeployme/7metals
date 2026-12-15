@@ -40,7 +40,7 @@ export function PartnerMap() {
         maxZoom: 13, minZoom: 6,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(m);
-      L.circle(GEELONG, { radius: 300000, color: "#14171A", weight: 1.5, dashArray: "6 6", fill: false, interactive: false }).addTo(m);
+      L.circle(GEELONG, { radius: 200000, color: "#14171A", weight: 1.5, dashArray: "6 6", fill: false, interactive: false }).addTo(m);
       runs.forEach((r) => L.polyline(r.path as [number, number][], { color: r.launch_stops > 0 ? "#FF5A1F" : "#6F7983", weight: r.launch_stops > 0 ? 3 : 1.5, opacity: r.launch_stops > 0 ? 0.9 : 0.6, interactive: false }).addTo(m));
       L.marker(GEELONG, { icon: L.divIcon({ className: "", html: '<div class="pin-home">GEELONG</div>', iconSize: [0, 0] }), interactive: false }).addTo(m);
       towns.forEach((t) => {
@@ -56,7 +56,7 @@ export function PartnerMap() {
         );
         markers.current[t.name] = mk;
       });
-      m.fitBounds(L.latLngBounds(towns.filter((t) => t.tier !== "later").map((t) => [t.lat, t.lon] as [number, number])).pad(0.15));
+      m.fitBounds(L.latLngBounds(towns.map((t) => [t.lat, t.lon] as [number, number])).pad(0.12));
     })();
     return () => { dead = true; map.current?.remove(); map.current = null; };
   }, []);
@@ -98,7 +98,7 @@ export function PartnerMap() {
               </button>
             </li>
           ))}
-          {list.length === 0 && <li className="town-empty">Not on the list yet. Anywhere within about 300&nbsp;km of Geelong can still <a href={`${basePath}/apply/?town=${encodeURIComponent(q)}`}>apply</a>.</li>}
+          {list.length === 0 && <li className="town-empty">Not on the list yet. Anywhere within about 200&nbsp;km of Geelong can still <a href={`${basePath}/apply/?town=${encodeURIComponent(q)}`}>apply</a>.</li>}
         </ul>
       </div>
       <div className="map-canvas" ref={el} aria-label="Map of proposed collector partner towns" />
