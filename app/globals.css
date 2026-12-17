@@ -753,3 +753,55 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (min-width: 900px) { .stages { grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 64px 0 48px; } .stage { padding-right: 28px; } }
 
 @media (prefers-reduced-motion: reduce) { .hero-bg, .hero-full .docket { animation: none; } .wall-tile, .wall-tile strong, .story-row, .story-dots span { transition: none; } }
+
+/* ===== 17 Dec, third pass: phone-first wow ===== */
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; z-index: 1600; pointer-events: none; }
+.btn:active { transform: scale(.97); }
+@keyframes bg-drift { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); } }
+.hero-bg { animation: bg-drift 26s ease-in-out infinite alternate; }
+.break-bg { animation: bg-drift 30s ease-in-out infinite alternate; }
+.swipe-hint { display: none; }
+.earn-num { font-size: clamp(120px, 50vw, 260px); }
+
+@media (max-width: 959px) {
+  /* seven jobs become a deck: each card slides up and stacks on the last */
+  .story-list { border-top: 0; display: grid; gap: 16px; padding-bottom: 8px; }
+  .story-row { position: sticky; top: calc(122px + var(--i) * 11px); display: flex; flex-direction: column; min-height: 268px; padding: 18px 20px 22px; background: #fff; border: 2px solid var(--ink); box-shadow: 0 -10px 24px -18px rgba(20,23,26,.55); }
+  .story-row.you { background: var(--accent); }
+  .story-row.you h3 { color: var(--on-accent); }
+  .story-row.you p { color: var(--on-accent); font-weight: 600; }
+  .story-row.you .job-who { background: var(--ink); color: #fff; }
+  .story-top { justify-content: space-between; align-items: flex-start; margin-bottom: auto; padding-bottom: 20px; }
+  .story-top .job-num { font: 600 84px/.8 var(--font-mono); letter-spacing: -0.07em; color: var(--ink); margin-left: -0.04em; }
+  .story-row h3 { font-size: clamp(30px, 8.6vw, 44px); }
+  .story-row p { font-size: 16.5px; }
+  .jobs-section .text-link { margin-top: 28px; }
+}
+@media (max-width: 899px) {
+  .hero-full { min-height: calc(100svh - 108px); }
+  .hero-full .hero-grid { padding-top: 40px; padding-bottom: 28px; }
+  .hero-full .hero-title { font-size: 14.2cqw; }
+  .hero-full .btn-row .btn { width: 100%; }
+  .hero-full .docket { max-width: none; }
+  .hero-facts dt { font-size: clamp(52px, 16vw, 72px); font-weight: 600; }
+  .hero-facts > div { padding-top: 26px; padding-bottom: 26px; }
+  .statement { font-size: clamp(36px, 10.6vw, 64px); }
+  .mega { font-size: clamp(38px, 11.4vw, 80px); }
+  .stage-km { font-size: clamp(104px, 31vw, 168px); }
+  .stage-bar { height: 18px; }
+  .days-section .days { gap: 3px; margin-left: -8px; margin-right: -8px; }
+}
+@media (max-width: 380px) { .mega { font-size: 36px; } .statement { font-size: 34px; } }
+@media (max-width: 699px) {
+  /* metal wall becomes a swipe deck that runs off the edge of the screen */
+  .swipe-hint { display: block; margin-top: 28px; color: var(--ink-muted); }
+  .swipe-hint::after { content: " →"; }
+  .wall { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 14px -20px 0; padding: 0 20px 6px; scroll-padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .wall::-webkit-scrollbar { display: none; }
+  .wall-tile, .wall-tile:first-child { flex: 0 0 72vw; min-height: min(62svh, 440px); scroll-snap-align: start; padding: 20px; gap: 10px; }
+  .wall-tile strong { font-size: 46px; }
+  .wall-tile svg { width: 56px; height: 56px; top: 16px; right: 16px; }
+  .wall-num { font-size: 15px; top: 20px; left: 20px; }
+  .wall-blurb { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-bg, .break-bg { animation: none; } }

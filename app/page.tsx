@@ -84,6 +84,7 @@ export default function Home() {
         <div className="wrap">
           <p className="label accent">Seven metals</p>
           <h2 className="mega">The seven we buy <span className="accent">every time.</span></h2>
+          <p className="label swipe-hint" aria-hidden="true">Swipe to see all seven</p>
           <MetalWall />
           <div className="metals-foot">
             <div><BigItems /><p>Got something else? <Link href="/other-metals/">See other metals</Link>.</p></div>

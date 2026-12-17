@@ -45,7 +45,7 @@ export function JobsStory() {
       </div>
       <ol className="story-list" ref={list}>
         {jobs.map((j, i) => (
-          <li key={j.title} className={`story-row${i === active ? " on" : ""}${j.who === "You" ? " you" : ""}`}>
+          <li key={j.title} className={`story-row${i === active ? " on" : ""}${j.who === "You" ? " you" : ""}`} style={{ "--i": i } as React.CSSProperties}>
             <div className="story-top"><span className="job-num">0{i + 1}</span><span className="job-who">{j.who === "You" ? "You" : "Us"}</span></div>
             <h3>{j.title}</h3>
             <p>{j.body}</p>

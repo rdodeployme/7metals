@@ -1,11 +1,19 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 // Scroll reveals and count-ups. Only elements that start below the fold are hidden, so nothing
 // flashes on load and everything stays visible if scripts are off or motion is reduced.
 export function Motion() {
   const path = usePathname();
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const run = () => { raf = 0; const h = document.documentElement.scrollHeight - window.innerHeight; if (bar.current) bar.current.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`; };
+    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
+    run(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [path]);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const vh = window.innerHeight;
@@ -41,5 +49,5 @@ export function Motion() {
     counts.forEach((c) => cio.observe(c));
     return () => { io.disconnect(); cio.disconnect(); };
   }, [path]);
-  return null;
+  return <div className="progress" ref={bar} aria-hidden="true" />;
 }

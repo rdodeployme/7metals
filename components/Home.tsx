@@ -23,7 +23,7 @@ export function Ticker() {
 // The seven metals as a wall of colour. On wide screens the tile under the pointer opens up.
 export function MetalWall() {
   return (
-    <ul className="wall" data-stagger>
+    <ul className="wall">
       {METALS.map((m, i) => (
         <li key={m} className={`wall-tile wall-${m}`} style={{ background: `var(--metal-${m})` }} tabIndex={0}>
           <span className="wall-num">0{i + 1}</span>
