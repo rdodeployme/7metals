@@ -19,7 +19,7 @@ export function Motion() {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
     els.forEach((el) => {
-      if (el.closest(".map-shell") || el.classList.contains("rv")) return;
+      if (el.closest(".map-shell") || el.closest("[data-norv]") || el.classList.contains("rv")) return;
       if (el.getBoundingClientRect().top > vh * 0.92) { el.classList.add("rv"); io.observe(el); }
     });
 

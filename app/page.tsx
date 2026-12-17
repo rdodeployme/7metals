@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { MetalsGrid, Exclusions, BigItems, CtaBand } from "@/components/Bits";
+import { Exclusions, BigItems, CtaBand } from "@/components/Bits";
 import { ShareCalculator } from "@/components/ShareCalculator";
-import { Hept, Ticker, SevenJobs, Rings } from "@/components/Home";
+import { Ticker, MetalWall, Stages } from "@/components/Home";
+import { JobsStory } from "@/components/JobsStory";
+import { ScrollWords } from "@/components/ScrollWords";
 import { img } from "@/lib/content";
 import { asset, brand } from "@/site.config";
 
@@ -12,8 +14,8 @@ export default function Home() {
   const hero = asset(`/brand/images/${img.hero}`);
   return (
     <>
-      <section className="band-forge hero">
-        <Hept className="hero-form" />
+      <section className="band-forge hero hero-full">
+        <img className="hero-bg" src={`${hero}-1600.jpg`} srcSet={`${hero}-800.jpg 800w, ${hero}-1600.jpg 1600w`} sizes="100vw" alt="" fetchPriority="high" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="label accent hero-label"><span>Collector partners wanted</span> <span>Regional Victoria</span></p>
@@ -24,19 +26,18 @@ export default function Home() {
               <Link href="/how-it-works/" className="btn btn-ghost btn-lg">See how it works</Link>
             </div>
           </div>
-          <div className="hero-art">
-            <div className="hero-photo">
-              <img src={`${hero}-800.jpg`} srcSet={`${hero}-800.jpg 800w, ${hero}-1600.jpg 1600w`} sizes="(min-width: 900px) 50vw, 100vw" alt="A truck collecting a full scrap bin beside a farm shed" />
-            </div>
-            <dl className="docket" aria-label="The deal at a glance">
-              <div className="docket-head"><dt>The deal</dt><dd>No. 0007</dd></div>
-              <div><dt>Bins</dt><dd>We supply</dd></div>
-              <div><dt>Truck</dt><dd>We send</dd></div>
-              <div><dt>Loading</dt><dd>We do it</dd></div>
-              <div className="docket-total"><dt>Steel</dt><dd>50% to you</dd></div>
-            </dl>
-          </div>
+          <dl className="docket" aria-label="The deal at a glance">
+            <div className="docket-head"><dt>The deal</dt><dd>No. 0007</dd></div>
+            <div><dt>Bins</dt><dd>We supply</dd></div>
+            <div><dt>Truck</dt><dd>We send</dd></div>
+            <div><dt>Loading</dt><dd>We do it</dd></div>
+            <div className="docket-total"><dt>Steel</dt><dd>50% to you</dd></div>
+          </dl>
         </div>
+        <Ticker />
+      </section>
+
+      <section className="band-forge facts-band">
         <div className="wrap">
           <dl className="hero-facts">
             <div><dt className="price" data-count="50" data-suf="%">50%</dt><dd>of the yard price on steel, paid to you</dd></div>
@@ -45,15 +46,17 @@ export default function Home() {
             <div><dt className="price">$0</dt><dd>for the bins. We supply them</dd></div>
           </dl>
         </div>
-        <Ticker />
       </section>
 
-      <section className="section jobs-section">
+      <section className="section statement-section">
+        <div className="wrap" data-norv>
+          <ScrollWords lines={[{ text: "You just get the metal together." }, { text: "We do all the hard work.", accent: true }]} />
+        </div>
+      </section>
+
+      <section className="section band-raised jobs-section">
         <div className="wrap">
-          <p className="label accent">How it works</p>
-          <h2 className="mega">Seven jobs. <span className="accent">You do one.</span></h2>
-          <p className="lead">Getting scrap from a paddock to a buyer takes seven jobs. You get the metal together. We do the other six.</p>
-          <SevenJobs />
+          <JobsStory />
           <Link href="/how-it-works/" className="text-link">More on how it works</Link>
         </div>
       </section>
@@ -63,6 +66,7 @@ export default function Home() {
           <div>
             <p className="label accent">What you earn</p>
             <p className="earn-num" aria-hidden="true"><span data-count="50" data-suf="%">50%</span></p>
+            <div className="splitbar" aria-hidden="true"><span className="split-you"><b>You</b> half the steel price</span><span className="split-us"><b>Us</b> bins, truck, loading, haul</span></div>
             <h2 className="h1">Half the steel price. All of the pick-up handled.</h2>
             <p className="lead">Steel is most of every load, and you get {brand.share}% of the yard price for it. Copper, brass, aluminium and the other metals are worth more, so we agree those rates with you.</p>
             <ul className="ticks ticks-dark">
@@ -80,7 +84,7 @@ export default function Home() {
         <div className="wrap">
           <p className="label accent">Seven metals</p>
           <h2 className="mega">The seven we buy <span className="accent">every time.</span></h2>
-          <MetalsGrid />
+          <MetalWall />
           <div className="metals-foot">
             <div><BigItems /><p>Got something else? <Link href="/other-metals/">See other metals</Link>.</p></div>
             <Exclusions />
@@ -89,6 +93,7 @@ export default function Home() {
       </section>
 
       <section className="band-forge section days-section">
+        <img className="break-bg" src={asset(`/brand/images/${img.truck}-1600.jpg`)} alt="" loading="lazy" />
         <div className="wrap">
           <p className="label accent">Seven days</p>
           <h2 className="mega">Open every day <span className="accent">of the week.</span></h2>
@@ -121,13 +126,9 @@ export default function Home() {
         <div className="wrap">
           <p className="label accent">Where</p>
           <h2 className="mega">Starting within <span className="accent">100&nbsp;km of&nbsp;Geelong.</span></h2>
-          <div className="where-grid">
-            <div>
-              <p className="lead">The pilot is recruiting collector partners within 100&nbsp;km of Geelong now. Next we go out to 200&nbsp;km, then 300&nbsp;km. Find your town on the map and put your hand up for it.</p>
-              <Link href="/map/" className="btn btn-primary btn-lg btn-arrow">Open the map</Link>
-            </div>
-            <Rings />
-          </div>
+          <p className="lead">The pilot is recruiting collector partners within 100&nbsp;km of Geelong now. Next we go out to 200&nbsp;km, then 300&nbsp;km. Pick your town and put your hand up for it.</p>
+          <Stages />
+          <Link href="/map/" className="btn btn-primary btn-lg btn-arrow">Find your town on the map</Link>
         </div>
       </section>
 

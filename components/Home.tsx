@@ -1,5 +1,6 @@
+import Link from "next/link";
 import towns from "@/data/towns.json";
-import { METALS } from "@/lib/content";
+import { METALS, metalInfo } from "@/lib/content";
 import { MetalIcon } from "./MetalIcon";
 
 const HEPT = "50,0 89.1,18.8 98.8,61.1 71.7,95.1 28.3,95.1 1.3,61.1 10.9,18.8";
@@ -19,50 +20,42 @@ export function Ticker() {
   return (<div className="ticker" aria-label="The seven metals: steel, copper, brass, aluminium, stainless, lead and batteries. Open 7 days.">{row(false)}{row(true)}</div>);
 }
 
-const jobs = [
-  { who: "You", title: "Get the metal together", body: "Locals drop it to you, or you do your own runs. Pile it or bin it." },
-  { who: "Us", title: "Supply the bins", body: "Dropped at your place. No cost to you." },
-  { who: "Us", title: "Send the truck", body: "Tell us there's a load and we come to you." },
-  { who: "Us", title: "Do the loading", body: "Our gear, our driver. You stand back." },
-  { who: "Us", title: "Haul it to Geelong", body: "Every kilometre is on us." },
-  { who: "Us", title: "Weigh it", body: "On our weighbridge, metal by metal, with a docket." },
-  { who: "Us", title: "Pay you", body: "50% of the yard price on steel. Agreed rates on the rest." },
-];
-
-export function SevenJobs() {
+// The seven metals as a wall of colour. On wide screens the tile under the pointer opens up.
+export function MetalWall() {
   return (
-    <ol className="jobs" data-stagger>
-      {jobs.map((j, i) => (
-        <li key={j.title} className={`job${j.who === "You" ? " job-you" : ""}`}>
-          <div className="job-top"><span className="job-num">0{i + 1}</span><span className="job-who">{j.who}</span></div>
-          <h3>{j.title}</h3>
-          <p>{j.body}</p>
+    <ul className="wall" data-stagger>
+      {METALS.map((m, i) => (
+        <li key={m} className={`wall-tile wall-${m}`} style={{ background: `var(--metal-${m})` }} tabIndex={0}>
+          <span className="wall-num">0{i + 1}</span>
+          <MetalIcon metal={m} size={44} />
+          <strong>{m}</strong>
+          <span className="wall-blurb">{metalInfo[m].blurb}</span>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
-// Schematic of the three stages around Geelong, drawn from the public town list (no map tiles).
-export function Rings() {
-  const G = { lat: -38.105, lon: 144.36 };
-  const k = Math.cos((38 * Math.PI) / 180) * 111.3;
-  const pts = towns.filter((t) => t.tier !== "interest").map((t) => ({ ...t, x: (t.lon - G.lon) * k, y: -(t.lat - G.lat) * 111.3 }));
-  const rings = [{ r: 94, label: "Pilot · 100 km", cls: "r1" }, { r: 175, label: "Next · 200 km", cls: "r2" }, { r: 250, label: "Later · 300 km", cls: "r3" }];
+// The three stages as a distance ruler out of Geelong. No map: the real one is on /map/.
+export function Stages() {
+  const by = (t: string) => towns.filter((x) => x.tier === t).map((x) => x.name).sort();
+  const stages = [
+    { km: 100, tag: "Recruiting now", cls: "now", towns: by("launch"), link: true },
+    { km: 200, tag: "Next", cls: "next", towns: by("phase2"), link: false },
+    { km: 300, tag: "Later", cls: "later", towns: by("later"), link: false },
+  ];
   return (
-    <svg className="rings" viewBox="-275 -275 550 550" role="img" aria-label="Three stages around Geelong: a pilot within 100 km, then 200 km, then 300 km">
-      {rings.map((r) => (<circle key={r.r} className={r.cls} cx="0" cy="0" r={r.r} />))}
-      <circle className="pulse" cx="0" cy="0" r="94" />
-      {rings.map((r) => (<text key={r.label} className="ring-label" x="0" y={-r.r - 7} textAnchor="middle">{r.label}</text>))}
-      {pts.map((t) => (
-        <g key={t.name} className={`dot dot-${t.tier}`} transform={`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`}>
-          <polygon points="0,-7 5.5,-4.4 6.8,1.5 3,6.3 -3,6.3 -6.8,1.5 -5.5,-4.4" />
-          {t.tier === "launch" && (t.name === "Rokewood"
-            ? <text x="0" y="-12" textAnchor="middle">{t.name}</text>
-            : <text x={t.x < -40 ? -11 : 11} y="4" textAnchor={t.x < -40 ? "end" : "start"}>{t.name}</text>)}
-        </g>
+    <ol className="stages" data-stagger>
+      {stages.map((s) => (
+        <li key={s.km} className={`stage stage-${s.cls}`}>
+          <span className="stage-bar" aria-hidden="true" />
+          <p className="stage-tag">{s.tag}</p>
+          <p className="stage-km"><span data-count={s.km}>{s.km}</span><small>km</small></p>
+          <ul className="stage-towns">
+            {s.towns.map((t) => (<li key={t}>{s.link ? <Link href={`/apply/?town=${encodeURIComponent(t)}`}>{t}</Link> : <span>{t}</span>}</li>))}
+          </ul>
+        </li>
       ))}
-      <g className="home"><rect x="-34" y="-9" width="68" height="18" /><text x="0" y="4" textAnchor="middle">GEELONG</text></g>
-    </svg>
+    </ol>
   );
 }
