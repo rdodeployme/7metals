@@ -635,3 +635,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (max-width: 380px) { .mega { font-size: 36px; } .page-head .h1 { font-size: 34px; } }
 .page-head .h1 { font-size: clamp(36px, 5.4vw, 68px); line-height: .98; max-width: 21ch; }
 @media (min-width: 960px) { .where .rings { margin-top: 0; } .where-grid { margin-top: 24px; } }
+@media (max-width: 380px) { .page-head .h1 { font-size: 8.2vw; } .h1-tight { font-size: 7.4vw; } }
+@media (min-width: 900px) and (max-width: 1139px) { .h1-tight { font-size: 32px; } }
+.suit-cards strong { white-space: nowrap; }
+@media (min-width: 960px) and (max-width: 1139px) { .suit-cards strong { font-size: 20px; } .suit-cards li { padding: 20px; } }

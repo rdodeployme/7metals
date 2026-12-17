@@ -46,7 +46,7 @@ export default function Page() {
           <Photo name={img.car} alt="An old car body and a stack of batteries in a paddock" />
           <div>
             <p className="label accent">The big stuff</p>
-            <h2 className="h1">Old vehicles, boats, containers.&nbsp;Yes.</h2>
+            <h2 className="h1 h1-tight">Old vehicles, boats, containers.&nbsp;Yes.</h2>
             <p className="lead">If it's mostly metal and too big for the ute, we still want it. Paddock bombs, old boats, shipping containers, farm equipment, wire and empty gas canisters.</p>
             <BigItems />
           </div>
