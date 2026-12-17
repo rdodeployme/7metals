@@ -119,14 +119,79 @@ path.metro{fill:var(--steel);fill-opacity:.18;stroke:none}
   .board{grid-template-columns:1fr}
   .mapbox{height:520px}
 }
+
+/* ===== 17 Dec restyle to match the 7metals site. Layout and scripts unchanged. ===== */
+body{font-size:17px}
+.wrap{padding-top:0;gap:28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--forge);z-index:1200}
+.topbar img{display:block;height:36px;width:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--steel);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.back::before{content:"←";margin-right:8px;font-family:var(--mono)}
+.back:hover{border-color:var(--zinc)}
+.hero{padding:clamp(20px,5vw,64px) 0 4px}
+.hero h1{font-size:clamp(38px,9.6vw,112px);line-height:.92;letter-spacing:-.04em;margin-top:14px}
+.hero h1 span{display:block;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .acc{color:var(--molten);animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .lede{font-size:clamp(17px,1.8vw,21px);color:#C9CFD4;max-width:58ch;margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:28px 0 0}
+.tile{padding:14px 12px 16px;color:var(--forge);min-width:0}
+.tile dt{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tile dd{margin:10px 0 0;font:600 clamp(26px,7vw,96px)/.85 var(--mono);letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.t-metals{background:var(--molten)} .t-green{background:var(--green)} .t-pallet{background:var(--pallet)}
+@media (min-width:700px){.tile{padding:20px 22px 24px}.tile dt{font-size:13px;letter-spacing:.08em}}
+
+.side{border:0;background:var(--panel)}
+.side h2{padding:18px 18px 8px;color:var(--zinc)}
+.grp{padding:14px 18px 16px;border-left:6px solid transparent}
+.grp.metals{border-left-color:var(--molten)} .grp.green{border-left-color:var(--green)} .grp.pallet{border-left-color:var(--pallet)}
+label{padding:7px 0;min-height:40px}
+label.top{font-size:24px;letter-spacing:-.02em;line-height:1.1}
+label.top input{width:24px;height:24px}
+label.sub{font-size:16px}
+label .n{font-size:13px}
+.showing{padding:16px 18px;font-size:14px;background:var(--forge);border:1px solid var(--line)}
+.export{padding:16px 18px 20px;gap:10px}
+.export button{min-height:52px;padding:12px 16px;font-size:16px;display:flex;justify-content:space-between;align-items:center;transition:transform .12s ease}
+.export button::after{content:"↓";font-family:var(--mono)}
+.export button.ghost::after{content:"⧉"}
+.export button:active{transform:scale(.98)}
+.mapbox{border:0}
+.sec{margin-top:clamp(20px,4vw,48px)}
+.sec h2{font-size:clamp(32px,6vw,72px);line-height:.96;letter-spacing:-.035em;margin-bottom:12px}
+.sec>p{font-size:18px;margin-bottom:20px}
+th,td{padding:13px 16px}
+td:first-child{font-size:16px}
+tr.head td{font-size:19px}
+.notes{gap:6px;background:none;border:0}
+.notes div{padding:22px;border-top:4px solid var(--molten)}
+.notes h3{font-size:22px;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.notes p{font-size:16px}
+@media (max-width:900px){
+  /* the map stays in view while you tick boxes underneath it */
+  .board{gap:0}
+  .mapbox{order:-1;position:sticky;top:68px;height:44svh;min-height:280px;z-index:600;border-bottom:4px solid var(--molten)}
+  .hint{display:none}
+}
+@media (max-width:360px){.tile dt{font-size:9.5px;letter-spacing:0}.tile{padding:12px 9px 14px}.tile dd{font-size:22px}.topbar img{height:28px}.back{padding:0 10px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hero h1 span{animation:none}.export button{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="eyebrow">7metals · metals, green waste and pallets</div>
-    <h1>Where the metal, green waste and pallets are around Geelong.</h1>
+  <nav class="topbar" aria-label="Site">
+    <a href="../" class="brandlink" aria-label="7metals home"><img id="mm-logo" src="../brand/logos/7metals-logo-colour-reversed.svg" alt="7metals" height="36"></a>
+    <a href="../" class="back">Back to the site</a>
+  </nav>
+  <header class="hero">
+    <div class="eyebrow">Internal · metals, green waste and pallets</div>
+    <h1><span>Where the material is</span> <span class="acc">around Geelong.</span></h1>
     <p class="lede">Tick a box to show that kind of place. Orange is metals, green is green waste and blue is pallets. The dashed rings are the pilot at 100 km, then 200 km and 300 km.</p>
+    <dl class="tiles" aria-label="Places on the map by kind">
+      <div class="tile t-metals"><dt>Metals</dt><dd id="t-metals">–</dd></div>
+      <div class="tile t-green"><dt>Green waste</dt><dd id="t-green">–</dd></div>
+      <div class="tile t-pallet"><dt>Pallets</dt><dd id="t-pallet">–</dd></div>
+    </dl>
   </header>
 
   <div class="board">
@@ -198,6 +263,18 @@ path.metro{fill:var(--steel);fill-opacity:.18;stroke:none}
   <p class="lede" style="font-size:14px;max-width:80ch">Green waste and pallet places: Overture Maps Foundation, Places theme, November 2026 release, built from Meta, Foursquare and Microsoft listings (CDLA Permissive 2.0 and Apache 2.0). Metals: the 7metals ranking map and verification log. State outline from the open australian-states GeoJSON.</p>
 </div>
 
+<script>
+/* Presentation only: mirrors the three category counts into the header tiles and follows the site's name switch. */
+(function(){
+  try{ if(localStorage.getItem("brand-name")==="sevenmetals"){ var l=document.getElementById("mm-logo"); l.src="../brand/logos/sevenmetals-logo-colour-reversed.svg"; l.alt="sevenmetals"; } }catch(e){}
+  ["metals","green","pallet"].forEach(function(k){
+    var from=document.getElementById("n-"+k), to=document.getElementById("t-"+k);
+    if(!from||!to) return;
+    var put=function(){ var t=(from.textContent||"").trim(); if(t) to.textContent=t; };
+    put(); new MutationObserver(put).observe(from,{childList:true,characterData:true,subtree:true});
+  });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
