@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { basePath } from "@/site.config";
 import { NameSwitch } from "./NameSwitch";
 
 const nav = [
@@ -13,7 +14,14 @@ const nav = [
   { href: "/faq/", label: "FAQ" },
 ];
 
-// Internal project documents. Private: they only open for the signed-in owner. Remove this menu at launch.
+// Internal project menu. Remove it at launch.
+// Pages on this site open for anyone with the link.
+const onSite = [
+  { href: "/richard/", label: "Brief for Richard" },
+  { href: "/materials-map/", label: "Materials map" },
+];
+// Private documents: they only open for the signed-in owner.
+// Never add the plan, stress test, full review, verification log or tracker here.
 const project = [
   { href: "https://claude.ai/artifact/1NPbJwpejW4ZLdPRWHFKk2", label: "Brand guide" },
   { href: "https://claude.ai/artifact/VqSCbY2aSA1je8EeYe7Duk", label: "Launch map" },
@@ -22,6 +30,7 @@ const project = [
   { href: "https://claude.ai/artifact/9vWrfcukMQ8PopDbJ5eY19", label: "Pilot pack" },
   { href: "https://claude.ai/artifact/U1BhbfEKiwx7aYu9xCZeQt", label: "Recruitment marketing" },
   { href: "https://claude.ai/artifact/N5oTXtyeCZ9X4h7PQnWsGm", label: "Paperwork" },
+  { href: "https://claude.ai/artifact/Pn9cgif9DFxqoxghW9q6D4", label: "Compliance emails" },
 ];
 
 export function Header() {
@@ -48,7 +57,9 @@ export function Header() {
           {!brief && <div className={`proj${proj ? " open" : ""}`}>
             <button type="button" className="proj-btn" aria-expanded={proj} aria-controls="proj-menu" onClick={() => setProj(!proj)}>Project <span aria-hidden="true">▾</span></button>
             <div className="proj-menu" id="proj-menu">
-              <p className="label">Project docs · private</p>
+              <p className="label">Shareable pages</p>
+              {onSite.map((p) => (<a key={p.href} href={`${basePath}${p.href}`}>{p.label}</a>))}
+              <p className="label proj-sub">Private · you only</p>
               {project.map((p) => (<a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>))}
             </div>
           </div>}

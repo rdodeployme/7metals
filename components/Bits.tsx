@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { METALS, metalInfo, steps, exclusions, bigItems } from "@/lib/content";
 import { MetalIcon } from "./MetalIcon";
+import { Hept } from "./Home";
 
 export function Pending({ children = "Pending confirmation" }: { children?: ReactNode }) {
   return <span className="pending">{children}</span>;
@@ -10,6 +11,7 @@ export function Pending({ children = "Pending confirmation" }: { children?: Reac
 export function PageHead({ label, title, lead }: { label: string; title: string; lead?: ReactNode }) {
   return (
     <section className="band-forge page-head">
+      <Hept className="head-form" />
       <div className="wrap">
         <p className="label accent">{label}</p>
         <h1 className="h1">{title}</h1>
@@ -77,12 +79,13 @@ export function Exclusions() {
 export function CtaBand({ title = "Want the bin in your town?", body = "Tell us where you are and what space you've got. We'll come back to you about your area." }: { title?: string; body?: string }) {
   return (
     <section className="band-accent">
+      <Hept className="cta-form" />
       <div className="wrap cta-row">
         <div>
           <h2 className="h1">{title}</h2>
           <p className="lead">{body}</p>
         </div>
-        <Link href="/apply/" className="btn btn-ink btn-lg">Become a collector partner</Link>
+        <Link href="/apply/" className="btn btn-ink btn-lg btn-arrow">Become a collector partner</Link>
       </div>
     </section>
   );
