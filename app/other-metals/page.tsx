@@ -13,14 +13,14 @@ const groups = [
 export default function Page() {
   return (
     <>
-      <PageHead label="Other metals" title="Not one of the seven? Ask us." lead="The seven core metals are what we buy every time. These are the other things people ask about most." />
+      <PageHead photo="car" label="Other metals" title="Not one of the seven? Ask us." lead="The seven core metals are what we buy every time. These are the other things people ask about most." />
       <section className="section">
         <div className="wrap">
           <p><Pending>List being finalised</Pending> This is a guide to what we're commonly asked about, not a final acceptance list. Check with us before you load it.</p>
-          <div className="three-col">
+          <div className="three-col lists" data-stagger>
             {groups.map((g) => (
               <div key={g.title} className="panel">
-                <p className="label accent">{g.title}</p>
+                <h2 className="panel-title">{g.title}</h2>
                 <ul className="plain">{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
               </div>
             ))}

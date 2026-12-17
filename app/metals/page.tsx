@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, MetalsGrid, Exclusions, BigItems, CtaBand } from "@/components/Bits";
+import { PageHead, MetalRows, Exclusions, BigItems, CtaBand } from "@/components/Bits";
 import { ShareCalculator } from "@/components/ShareCalculator";
 import { Photo } from "@/components/Photo";
 import { METALS, img } from "@/lib/content";
@@ -10,10 +10,10 @@ export const metadata: Metadata = { title: "The 7 metals", description: "Steel, 
 export default function Page() {
   return (
     <>
-      <PageHead label="The 7 metals" title="Seven metals we buy every time." lead="Steel, copper, brass, aluminium, stainless, lead and batteries. Keep them apart and each one is paid on its own price." />
+      <PageHead photo="tubs" label="The 7 metals" title="Seven metals we buy every time." lead="Steel, copper, brass, aluminium, stainless, lead and batteries. Keep them apart and each one is paid on its own price." />
       <section className="section">
         <div className="wrap">
-          <MetalsGrid detail />
+          <MetalRows />
           <div className="metals-foot">
             <p>Not sure what you've got? <Link href="/other-metals/">See other metals</Link> or tell us about it when you apply.</p>
             <Exclusions />
@@ -24,7 +24,7 @@ export default function Page() {
       <section className="section band-raised">
         <div className="wrap">
           <p className="label accent">Rates</p>
-          <h2 className="h1">Steel pays 50%. The rest we agree with you.</h2>
+          <h2 className="mega">Steel pays 50%. <span className="accent">The rest we agree with you.</span></h2>
           <p className="lead narrow">Scrap prices move with the market. On steel, partners get 50% of the yard price at the time. On copper, brass, aluminium and the other metals, we agree the rate with you.</p>
           <div className="table-wrap">
             <table className="rates">

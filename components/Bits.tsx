@@ -1,29 +1,34 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { METALS, metalInfo, steps, exclusions, bigItems } from "@/lib/content";
+import { METALS, metalInfo, steps, exclusions, bigItems, img } from "@/lib/content";
+import { asset } from "@/site.config";
 import { MetalIcon } from "./MetalIcon";
-import { Hept } from "./Home";
+import { Hept, Ticker } from "./Home";
 
 export function Pending({ children = "Pending confirmation" }: { children?: ReactNode }) {
   return <span className="pending">{children}</span>;
 }
 
-export function PageHead({ label, title, lead }: { label: string; title: string; lead?: ReactNode }) {
+export function PageHead({ label, title, lead, photo = "truck", cta = true }: { label: string; title: string; lead?: ReactNode; photo?: keyof typeof img; cta?: boolean }) {
+  const parts = title.split(/(?<=[.?!])\s+/);
+  const base = asset(`/brand/images/${img[photo]}`);
   return (
-    <section className="band-forge page-head">
-      <Hept className="head-form" />
+    <section className="band-forge page-head has-photo">
+      <img className="head-bg" src={`${base}-1600.jpg`} srcSet={`${base}-800.jpg 800w, ${base}-1600.jpg 1600w`} sizes="100vw" alt="" fetchPriority="high" />
       <div className="wrap">
         <p className="label accent">{label}</p>
-        <h1 className="h1">{title}</h1>
+        <h1 className="h1">{parts.map((t, i) => (<span key={t} className={parts.length > 1 && i === parts.length - 1 ? "accent" : ""}>{t}{i < parts.length - 1 ? " " : ""}</span>))}</h1>
         {lead && <p className="lead head-lead">{lead}</p>}
+        {cta && <div className="btn-row"><Link href="/apply/" className="btn btn-primary btn-lg btn-arrow">Become a collector partner</Link></div>}
       </div>
+      <Ticker />
     </section>
   );
 }
 
 export function Steps() {
   return (
-    <ol className="steps">
+    <ol className="steps" data-stagger>
       {steps.map((s, i) => (
         <li key={s.title} className="step">
           <span className="step-num">0{i + 1}</span>
@@ -88,5 +93,27 @@ export function CtaBand({ title = "Want the bin in your town?", body = "Tell us 
         <Link href="/apply/" className="btn btn-ink btn-lg btn-arrow">Become a collector partner</Link>
       </div>
     </section>
+  );
+}
+
+// The seven metals as full-width colour rows, with what to look for in each.
+export function MetalRows() {
+  return (
+    <ol className="mrows" data-stagger>
+      {METALS.map((m, i) => (
+        <li key={m} className={`mrow wall-${m}`}>
+          <div className="mrow-tile" style={{ background: `var(--metal-${m})` }}>
+            <span className="wall-num">0{i + 1}</span>
+            <MetalIcon metal={m} size={56} />
+            <strong>{m}</strong>
+          </div>
+          <div className="mrow-body">
+            <p className="mrow-blurb">{metalInfo[m].blurb}</p>
+            <p className="label">Look for</p>
+            <p className="mrow-ex">{metalInfo[m].examples}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

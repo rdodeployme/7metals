@@ -7,12 +7,13 @@ export const metadata: Metadata = { title: "Become a collector partner", descrip
 export default function Page() {
   return (
     <>
-      <PageHead label="Apply" title="Become a collector partner." lead="Two minutes. Tell us where you are and what you've got, and we'll come back to you about your area." />
+      <PageHead photo="ute" cta={false} label="Apply" title="Become a collector partner." lead="Two minutes. Tell us where you are and what you've got, and we'll come back to you about your area." />
       <section className="section">
         <div className="wrap form-grid">
           <ApplyForm kind="partner" />
-          <aside className="panel aside">
-            <p className="label accent">The deal</p>
+          <aside className="panel aside panel-us">
+            <p className="label">The deal</p>
+            <h2 className="panel-title">Half the steel price. We do the rest.</h2>
             <ul className="ticks">
               <li>50% of the yard price on steel.</li>
               <li>Other metals at rates agreed with you.</li>

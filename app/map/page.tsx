@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Map", description: "Where we're recr
 export default function Page() {
   return (
     <>
-      <PageHead label="The map" title="Find your town. Put your hand up for it." lead="We're recruiting now within 100 km of Geelong. Next comes 200 km, then 300 km. Tap a town to apply or register interest." />
+      <PageHead photo="bin" cta={false} label="The map" title="Find your town. Put your hand up for it." lead="We're recruiting now within 100 km of Geelong. Next comes 200 km, then 300 km. Tap a town to apply or register interest." />
       <section className="section map-section">
         <div className="wrap">
           <PartnerMap />

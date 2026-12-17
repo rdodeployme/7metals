@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "How it works", description: "Four st
 export default function Page() {
   return (
     <>
-      <PageHead label="How it works" title="We drop the bin. You fill it. We send the truck. We pay you." lead="You just get the metal together in one place, or have the load ready. We do all the hard work: the bins, the truck, the loading and the haul." />
+      <PageHead photo="truck" label="How it works" title="We drop the bin. You fill it. We send the truck. We pay you." lead="You just get the metal together in one place, or have the load ready. We do all the hard work: the bins, the truck, the loading and the haul." />
       <section className="section">
-        <div className="wrap"><Steps /></div>
+        <div className="wrap"><p className="label accent">Four steps</p><h2 className="mega">Your part is <span className="accent">step two.</span></h2><Steps /></div>
       </section>
 
       <section className="section band-raised">
@@ -30,9 +30,10 @@ export default function Page() {
       </section>
 
       <section className="section">
-        <div className="wrap two-col">
-          <div className="panel">
-            <p className="label accent">What we do: the hard work</p>
+        <div className="wrap two-col" data-stagger>
+          <div className="panel panel-us">
+            <p className="label">What we do</p>
+            <h2 className="panel-title">The hard work.</h2>
             <ul className="ticks">
               <li>Supply the bins.</li>
               <li>Send the truck and do the loading.</li>
@@ -43,8 +44,9 @@ export default function Page() {
               <li>Work 7 days.</li>
             </ul>
           </div>
-          <div className="panel">
-            <p className="label accent">What you do: get it together</p>
+          <div className="panel panel-you">
+            <p className="label">What you do</p>
+            <h2 className="panel-title">Get it together.</h2>
             <ul className="ticks">
               <li>Give us a spot a truck can reach.</li>
               <li>Collect scrap from your town and district.</li>
