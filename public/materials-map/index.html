@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7metals materials map</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A map of western and central Victoria around Geelong with tick boxes down the side to show or hide three kinds of places: metals collector towns and scrap dealers, likely green waste sources such as tree services, nurseries and golf courses, and likely pallet sources such as hardware stores, freight depots, wholesalers and manufacturers. Dashed rings mark the 100 km pilot, 200 km and 300 km stages. Tap a dot for the business name, address and phone. Buttons export the ticked list as a spreadsheet file and the map as a picture. A dark page with orange, green and blue dots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  /* One dark world from the 7metals brand guide. Layout: tick boxes down the left, map on the right, counts and sources below. */
+  color-scheme:dark;
+  --forge:#14171A; --panel:#1C2126; --land:#262D34; --sea:#0E1113; --line:#343C44;
+  --zinc:#EEF0F2; --muted:#A3ADB6; --steel:#6F7983; --molten:#FF5A1F; --rival:#E5484D;
+  --green:#6CC36A; --pallet:#5AB0EA;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--forge);color:var(--zinc);font:400 16px/1.5 var(--display)}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.015em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--molten);outline-offset:2px}
+a{color:var(--zinc)}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--molten)}
+h1{font-size:clamp(26px,3.8vw,42px);line-height:1.08;margin-top:6px}
+.lede{color:var(--muted);max-width:64ch;margin:10px 0 0;font-size:17px}
+
+.board{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.side h2{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 16px 6px}
+.grp{border-top:1px solid var(--line);padding:10px 16px 12px}
+.grp:first-of-type{border-top:0}
+label{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 0}
+label input{appearance:none;width:20px;height:20px;border:2px solid var(--steel);background:var(--forge);flex:none;display:grid;place-content:center;cursor:pointer;margin:0}
+label input:checked{background:var(--c,var(--zinc));border-color:var(--c,var(--zinc))}
+label input:checked::after{content:"";width:10px;height:5px;border-left:3px solid var(--forge);border-bottom:3px solid var(--forge);transform:rotate(-45deg) translateY(-1px)}
+label input:indeterminate{border-color:var(--c,var(--zinc))}
+label input:indeterminate::after{content:"";width:10px;height:3px;background:var(--c,var(--zinc))}
+label.top{font-weight:800;font-size:18px}
+label.sub{font-size:14.5px;color:var(--zinc);padding-left:30px}
+label.sub input{width:16px;height:16px}
+label.sub input:checked::after{width:8px;height:4px;border-width:2px}
+label .n{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.metals{--c:var(--molten)} .green{--c:var(--green)} .pallet{--c:var(--pallet)}
+.all label{font-weight:600}
+.showing{padding:12px 16px;border-top:1px solid var(--line);font:600 13px var(--mono);color:var(--zinc)}
+.export{padding:12px 16px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.export button{background:var(--molten);color:var(--forge);border:0;padding:11px 14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+.export button:hover{filter:brightness(1.1)}
+.export button.ghost{background:none;color:var(--zinc);border:1px solid var(--steel);font-weight:600}
+.export p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.showing small{display:block;font:400 13px var(--display);color:var(--muted);margin-top:2px}
+
+.mapbox{position:relative;height:720px;border:1px solid var(--line);background:var(--sea);min-width:0}
+#map{position:absolute;inset:0;background:var(--sea);font-family:var(--display)}
+.hint{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--panel);border:1px solid var(--line);padding:6px 10px;font-size:13px;color:var(--muted)}
+
+.sec h2{font-size:22px;margin-bottom:4px}
+.sec>p{color:var(--muted);margin:0 0 12px;max-width:70ch}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--panel)}
+th,td{text-align:right;padding:9px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td{font:500 14px var(--mono)}
+td:first-child{font:400 15px var(--display)}
+tr.head td{font-weight:800;font-family:var(--display);font-size:16px}
+tr.head td:not(:first-child){font:600 14px var(--mono)}
+tr:last-child td{border-bottom:0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.notes div{background:var(--panel);padding:16px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.notes p:last-child{margin:0}
+
+path.vic{fill:var(--land);fill-opacity:1;stroke:var(--steel);stroke-width:1}
+path.radius{fill:none;stroke:var(--steel);stroke-width:1.5;stroke-dasharray:3 7}
+path.radius.pilot{stroke:var(--molten);stroke-opacity:.8}
+path.metro{fill:var(--steel);fill-opacity:.18;stroke:none}
+.mk{background:none;border:0}
+.mk svg{display:block;overflow:visible}
+.mk .launch{fill:var(--molten);stroke:var(--forge);stroke-width:2}
+.mk .num{fill:var(--forge);font:800 13px var(--display);text-anchor:middle}
+.mk .w2{fill:var(--molten);stroke:var(--forge);stroke-width:1.5}
+.mk .hold{fill:var(--forge);stroke:var(--molten);stroke-width:1.5;opacity:.75}
+.mk .pend{fill:var(--forge);stroke:var(--molten);stroke-width:2.5;stroke-dasharray:4 3}
+.mk .pend-t{fill:var(--molten);font:800 15px var(--display);text-anchor:middle}
+.mk .rival{stroke:var(--rival);stroke-width:2.4;stroke-linecap:round}
+.mk .home{fill:var(--zinc);stroke:var(--forge);stroke-width:2}
+.mk .home-t{fill:var(--forge);font:800 13px var(--display);text-anchor:middle}
+.leaflet-container{background:var(--sea)}
+.leaflet-tooltip.lbl{background:none;border:0;box-shadow:none;color:var(--zinc);font:800 13px var(--display);padding:0;text-shadow:0 0 3px var(--forge),0 0 3px var(--forge),0 0 4px var(--forge)}
+.leaflet-tooltip.lbl.ring{font:600 11px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.leaflet-tooltip.lbl.ring.pilot{color:var(--molten)}
+.leaflet-tooltip.lbl::before,.leaflet-tooltip.hov::before{display:none}
+.leaflet-tooltip.hov{background:var(--panel);color:var(--zinc);border:1px solid var(--line);box-shadow:none;border-radius:0;font:600 13px var(--display)}
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--zinc);border:1px solid var(--line);border-radius:0;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:var(--panel)}
+.leaflet-popup-content{margin:16px 18px;font:15px/1.45 var(--display);width:270px!important;max-width:70vw}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-bar,.leaflet-bar a{border-radius:0!important}
+.leaflet-bar a{background:var(--panel);color:var(--zinc);border-color:var(--line)}
+.leaflet-bar a:hover{background:var(--line);color:var(--zinc)}
+.pop .tag{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pop h3{font-size:19px;margin:2px 0 8px;overflow-wrap:anywhere}
+.pop dl{margin:0;display:grid;gap:4px;font-size:14px}
+.pop dd{margin:0;overflow-wrap:anywhere}
+.pop dd a{color:var(--zinc)}
+.pop .sm{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pop .held{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--rival);background:var(--forge);font-size:14px}
+.err{padding:20px;color:var(--rival)}
+@media (max-width:900px){
+  .board{grid-template-columns:1fr}
+  .mapbox{height:520px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">7metals · metals, green waste and pallets</div>
+    <h1>Where the metal, green waste and pallets are around Geelong.</h1>
+    <p class="lede">Tick a box to show that kind of place. Orange is metals, green is green waste and blue is pallets. The dashed rings are the pilot at 100 km, then 200 km and 300 km.</p>
+  </header>
+
+  <div class="board">
+    <aside class="side" id="side" aria-label="Map filters">
+      <h2>Show on the map</h2>
+      <div class="grp all"><label><input type="checkbox" id="c-all" checked>Everything<span class="n" id="n-all"></span></label></div>
+
+      <div class="grp metals">
+        <label class="top"><input type="checkbox" data-top="metals" checked>Metals<span class="n" id="n-metals"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="metals" data-sub="pick" checked>Collector towns to sign<span class="n" id="n-pick"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="metals" data-sub="hold">Towns on hold<span class="n" id="n-hold"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="metals" data-sub="dealer" checked>Existing scrap dealers<span class="n" id="n-dealer"></span></label>
+      </div>
+
+      <div class="grp green">
+        <label class="top"><input type="checkbox" data-top="green" checked>Green waste<span class="n" id="n-green"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="green" data-sub="tree" checked>Tree and garden services<span class="n" id="n-tree"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="green" data-sub="nursery" checked>Nurseries and garden supplies<span class="n" id="n-nursery"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="green" data-sub="grounds" checked>Golf courses and grounds<span class="n" id="n-grounds"></span></label>
+      </div>
+
+      <div class="grp pallet">
+        <label class="top"><input type="checkbox" data-top="pallet" checked>Pallets<span class="n" id="n-pallet"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="pallet" data-sub="hardware" checked>Hardware and building supplies<span class="n" id="n-hardware"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="pallet" data-sub="freight" checked>Freight and warehousing<span class="n" id="n-freight"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="pallet" data-sub="wholesale" checked>Wholesale and rural supplies<span class="n" id="n-wholesale"></span></label>
+        <label class="sub"><input type="checkbox" data-cat="pallet" data-sub="maker" checked>Manufacturers<span class="n" id="n-maker"></span></label>
+      </div>
+
+      <h2>Distance from Geelong</h2>
+      <div class="grp">
+        <label><input type="checkbox" data-ring="100" checked style="--c:var(--molten)">Pilot, within 100 km<span class="n" id="n-r100"></span></label>
+        <label><input type="checkbox" data-ring="200" checked>On success, to 200 km<span class="n" id="n-r200"></span></label>
+        <label><input type="checkbox" data-ring="300" checked>Stretch, to 300 km<span class="n" id="n-r300"></span></label>
+      </div>
+      <div class="showing" id="showing" aria-live="polite"></div>
+      <div class="export">
+        <button id="x-csv" type="button">Export list (CSV)</button>
+        <button id="x-png" type="button">Export map (PNG)</button>
+        <button id="x-copy" type="button" class="ghost">Copy list</button>
+        <p id="x-msg" aria-live="polite">Exports only what is ticked above. The map exports as you see it now.</p>
+      </div>
+    </aside>
+
+    <div class="mapbox">
+      <div id="map" role="application" aria-label="Map of Victoria with metals, green waste and pallet places"></div>
+      <div class="hint">Tap a dot for the name, address and phone.</div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>How many places, by stage</h2>
+    <p>Counts of every place on the map, whatever is ticked above.</p>
+    <div class="tbl"><table id="counts"></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>What these dots are, and what they are not</h2>
+    <div class="notes">
+      <div><h3>Real businesses, inferred fit</h3><p>Every green and blue dot is a real listed business with a name and location. Whether it has green waste or pallets to move is inferred from its business type. Nobody has been contacted.</p></div>
+      <div><h3>Green waste</h3><p>Tree loppers, landscapers and gardeners produce it daily. Nurseries and garden suppliers produce some and often take it in. Golf courses, cemeteries and botanic gardens produce it in bulk on site.</p></div>
+      <div><h3>Pallets</h3><p>Hardware and building suppliers, freight depots, wholesalers, rural stores and manufacturers all receive goods on pallets. Supermarkets are left out because their pallets are mostly hired and returned.</p></div>
+      <div><h3>Metals</h3><p>Collector towns and scrap dealers come from the verified 7metals ranking. Colac is still waiting on a phone call to its dealer.</p></div>
+      <div><h3>Distance</h3><p>Metals towns use road distance. Green waste and pallet places are placed in a stage by straight-line distance, matched to the same rings, so a place near a ring edge could fall either side by road.</p></div>
+      <div><h3>Left out</h3><p>Greater Melbourne and the Mornington Peninsula are left out. Listings the source rated under 60% confidence are also dropped, so some real businesses will be missing.</p></div>
+    </div>
+  </section>
+
+  <p class="lede" style="font-size:14px;max-width:80ch">Green waste and pallet places: Overture Maps Foundation, Places theme, November 2026 release, built from Meta, Foursquare and Microsoft listings (CDLA Permissive 2.0 and Apache 2.0). Metals: the 7metals ranking map and verification log. State outline from the open australian-states GeoJSON.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var GEELONG=[-38.105,144.36];
+  var COL={metals:"#FF5A1F",green:"#6CC36A",pallet:"#5AB0EA"};
+  var CATNAME={metals:"Metals",green:"Green waste",pallet:"Pallets"};
+  var SUBNAME={pick:"Collector towns to sign",hold:"Towns on hold",dealer:"Existing scrap dealers",tree:"Tree and garden services",nursery:"Nurseries and garden supplies",grounds:"Golf courses and grounds",hardware:"Hardware and building supplies",freight:"Freight and warehousing",wholesale:"Wholesale and rural supplies",maker:"Manufacturers"};
+  var SUBS={metals:["pick","hold","dealer"],green:["tree","nursery","grounds"],pallet:["hardware","freight","wholesale","maker"]};
+  var WHY={green:"Likely green waste source",pallet:"Likely pallet source"};
+  var STAGE={100:"Pilot, within 100 km",200:"To 200 km",300:"To 300 km"};
+  var PEND={Colac:1};
+  var DIR={Winchelsea:"bottom",Colac:"bottom",Lismore:"left",Rokewood:"top",Meredith:"right",Ballan:"top"};
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var fmt=function(n){return n.toLocaleString("en-AU")};
+  var map,canvas,layers={},count={},recs={},VIC=null,side=$("side");
+
+  function hav(a,b){var r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,h=Math.sin(d1/2)*Math.sin(d1/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)*Math.sin(d2/2);return 12742*Math.asin(Math.sqrt(h))}
+  function ringOf(km){return km<=83?100:km<=167?200:300}
+  function add(sub,ring,layer,rec){var k=sub+"|"+ring;(layers[k]||(layers[k]=L.layerGroup())).addLayer(layer);count[k]=(count[k]||0)+1;rec.sub=sub;rec.ring=ring;(recs[k]||(recs[k]=[])).push(rec)}
+  function n(sub,ring){return count[sub+"|"+ring]||0}
+  function nSub(sub){return n(sub,100)+n(sub,200)+n(sub,300)}
+
+  function placePopup(p){
+    var a=[p.addr,p.town,p.pc].filter(Boolean).join(", "),web=p.web&&/^https?:\/\//.test(p.web)?p.web:"";
+    return'<div class="pop"><div class="tag" style="color:'+COL[p.cat]+'">'+WHY[p.cat]+' · '+esc(STAGE[p.ring])+'</div><h3>'+esc(p.name)+'</h3><dl>'
+      +'<dd>'+esc(p.type.charAt(0).toUpperCase()+p.type.slice(1))+'</dd>'
+      +(a?'<dd>'+esc(a)+'</dd>':'')+(p.phone?'<dd>'+esc(phone(p.phone))+'</dd>':'')
+      +(web?'<dd><a href="'+esc(web)+'">'+esc(web.replace(/^https?:\/\/(www\.)?/,"").replace(/\/.*$/,""))+'</a></dd>':'')
+      +'</dl><div class="sm">Inferred from business type. Not contacted. About '+p.air_km+' km from Geelong in a straight line. Listing: Overture Maps ('+esc(p.src||"open data")+').</div></div>';
+  }
+  function townPopup(t,pend){
+    var st=t.tier==="pilot"?100:t.tier==="wave200"?200:300;
+    return'<div class="pop"><div class="tag" style="color:'+COL.metals+'">'+(pend?"Metals · dealer present, call pending":t.pick?"Metals · collector town to sign":"Metals · on hold")+' · '+esc(STAGE[st])+'</div><h3>'+esc(t.name)+'</h3><dl>'
+      +'<dd>About '+fmt(t.pop)+' people</dd><dd>'+t.road_km+' km from Geelong by road</dd><dd>Nearest scrap dealer: '+esc(t.nearest_yard)+', about '+t.nearest_yard_km+' km</dd></dl>'
+      +(pend?'<p class="held">'+esc(t.flag)+'</p>':t.pick?'':'<p class="held">'+esc(t.tier_note)+'</p>')
+      +'<div class="sm">Score '+t.score.toFixed(0)+' of 100 in the 7metals ranking.</div></div>';
+  }
+
+  function build(towns,comps,vic,rows){
+    VIC=vic;
+    var wide=window.matchMedia("(min-width:901px)").matches;
+    map=L.map("map",{zoomSnap:0.25,minZoom:6,maxZoom:14,attributionControl:false,zoomControl:false,preferCanvas:true,maxBounds:[[-42,136],[-33,152]]});
+    canvas=L.canvas({padding:0.3});
+    map.createPane("base").style.zIndex=350; map.getPane("base").style.pointerEvents="none";
+    var base=L.svg({pane:"base"});
+    L.control.zoom({position:"bottomright"}).addTo(map);
+    map.fitBounds([[-39.25,142.3],[-36.55,146.4]],{padding:wide?[10,10]:[4,4]});
+    L.geoJSON(vic,{className:"vic",interactive:false,renderer:base,pane:"base"}).addTo(map);
+    L.circle([-37.81,144.96],{radius:38000,className:"metro",interactive:false,renderer:base,pane:"base"}).addTo(map);
+    L.marker([-37.81,144.96],{icon:L.divIcon({className:"mk",html:"",iconSize:[1,1]}),interactive:false}).bindTooltip("Melbourne",{className:"lbl",permanent:true,direction:"center"}).addTo(map);
+    [[83000,"PILOT · 100 KM",-37.36,"pilot"],[167000,"200 KM",-36.6,""],[250000,"300 KM",-35.86,""]].forEach(function(c){
+      L.circle(GEELONG,{radius:c[0],className:"radius "+c[3],interactive:false,renderer:base,pane:"base"}).addTo(map);
+      L.marker([c[2],144.36],{icon:L.divIcon({className:"mk",html:"",iconSize:[1,1]}),interactive:false}).bindTooltip(c[1],{className:"lbl ring "+c[3],permanent:true,direction:"center"}).addTo(map);
+    });
+
+    // green waste and pallet places (canvas dots)
+    var cols=rows[0];
+    rows.slice(1).forEach(function(r){
+      var p={}; cols.forEach(function(c,i){p[c]=r[i]});
+      var m=L.circleMarker([p.lat,p.lon],{renderer:canvas,radius:4.5,color:"#14171A",weight:1,fillColor:COL[p.cat],fillOpacity:.9});
+      m.bindPopup(function(){return placePopup(p)},{maxWidth:320,autoPanPadding:[24,24]});
+      m.bindTooltip(p.name,{className:"hov",direction:"top",offset:[0,-4]});
+      add(p.sub,p.ring,m,{cat:p.cat,name:p.name,type:p.type.charAt(0).toUpperCase()+p.type.slice(1),addr:p.addr,town:p.town,pc:p.pc,phone:p.phone,web:p.web,lat:p.lat,lon:p.lon,km:p.air_km,basis:"straight line",note:"Inferred from business type, not contacted"});
+    });
+
+    // metals: scrap dealers
+    comps.forEach(function(c){
+      if(c.kind==="salvage")return;
+      var km=hav(GEELONG,[c.lat,c.lon]); if(km>250)return;
+      var m=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"mk",html:'<svg width="14" height="14" viewBox="-7 -7 14 14"><path class="rival" d="M-4.5-4.5L4.5 4.5M4.5-4.5L-4.5 4.5"/></svg>',iconSize:[14,14],iconAnchor:[7,7]}),keyboard:false,zIndexOffset:200})
+        .bindTooltip(esc(c.name)+", "+esc(c.town)+" (scrap dealer)",{className:"hov"});
+      add("dealer",ringOf(km),m,{cat:"metals",name:c.name,type:"Scrap dealer",addr:"",town:c.town,pc:"",phone:"",web:"",lat:c.lat,lon:c.lon,km:Math.round(km),basis:"straight line",note:"Position is town level"});
+    });
+    // metals: collector towns
+    var no=0;
+    towns.filter(function(t){return t.tier!=="beyond"}).sort(function(a,b){return a.road_km-b.road_km}).forEach(function(t){
+      var ring=t.tier==="pilot"?100:t.tier==="wave200"?200:300,pend=PEND[t.name]&&!t.pick,html,d;
+      if(pend){d=30;html='<svg width="30" height="30" viewBox="-15 -15 30 30"><circle class="pend" r="12"/><text class="pend-t" y="5">?</text></svg>'}
+      else if(t.pick&&ring===100){d=30;html='<svg width="30" height="30" viewBox="-15 -15 30 30"><circle class="launch" r="13"/><text class="num" y="4.5">'+(++no)+'</text></svg>'}
+      else if(t.pick){d=20;html='<svg width="20" height="20" viewBox="-10 -10 20 20"><circle class="w2" r="8"/></svg>'}
+      else{d=14;html='<svg width="14" height="14" viewBox="-7 -7 14 14"><circle class="hold" r="5"/></svg>'}
+      var m=L.marker([t.lat,t.lon],{icon:L.divIcon({className:"mk",html:html,iconSize:[d,d],iconAnchor:[d/2,d/2]}),title:t.name,zIndexOffset:t.pick||pend?700:300}).bindPopup(function(){return townPopup(t,pend)},{maxWidth:320,autoPanPadding:[24,24]});
+      if((t.pick&&ring===100)||pend){var dir=DIR[t.name]||"top";m.bindTooltip(t.name+(pend?" (call pending)":""),{className:"lbl",permanent:true,direction:dir,offset:dir==="top"?[0,-15]:dir==="bottom"?[0,15]:dir==="left"?[-16,0]:[16,0]})}
+      else m.bindTooltip(t.name+(t.pick?"":" (on hold)"),{className:"hov",direction:"top",offset:[0,-6]});
+      add(t.pick||pend?"pick":"hold",ring,m,{cat:"metals",name:t.name,type:pend?"Collector town, call pending":t.pick?"Collector town to sign":"Town on hold",addr:"",town:t.name,pc:"",phone:"",web:"",lat:t.lat,lon:t.lon,km:t.road_km,basis:"road",note:pend?t.flag:t.pick?"":t.tier_note,no:(t.pick&&ring===100)?no:0,pend:pend,pick:t.pick,label:(t.pick&&ring===100)||pend});
+    });
+    L.marker(GEELONG,{icon:L.divIcon({className:"mk",html:'<svg width="34" height="34" viewBox="-17 -17 34 34"><path class="home" d="M0-15L11.7-9.4L14.6 3.3L6.5 13.5H-6.5L-14.6 3.3L-11.7-9.4Z"/><text class="home-t" y="5">7</text></svg>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:900,interactive:false})
+      .bindTooltip("Geelong yard",{className:"lbl",permanent:true,direction:"right",offset:[16,0]}).addTo(map);
+
+    // counts in the sidebar and table
+    Object.keys(SUBS).forEach(function(cat){
+      var tot=0; SUBS[cat].forEach(function(s){$("n-"+s).textContent=fmt(nSub(s)); tot+=nSub(s)});
+      $("n-"+cat).textContent=fmt(tot);
+    });
+    var all=0; [100,200,300].forEach(function(r){var x=0;Object.keys(SUBNAME).forEach(function(s){x+=n(s,r)});$("n-r"+r).textContent=fmt(x);all+=x});
+    $("n-all").textContent=fmt(all);
+    var h='<thead><tr><th>Category</th><th>Pilot, 100 km</th><th>To 200 km</th><th>To 300 km</th><th>Total</th></tr></thead><tbody>';
+    Object.keys(SUBS).forEach(function(cat){
+      var row=function(label,subs,cls){var c=[100,200,300].map(function(r){return subs.reduce(function(a,s){return a+n(s,r)},0)});return'<tr class="'+cls+'"><td>'+label+'</td><td>'+fmt(c[0])+'</td><td>'+fmt(c[1])+'</td><td>'+fmt(c[2])+'</td><td>'+fmt(c[0]+c[1]+c[2])+'</td></tr>'};
+      h+=row('<span class="sw" style="background:'+COL[cat]+'"></span>'+CATNAME[cat],SUBS[cat],"head");
+      SUBS[cat].forEach(function(s){h+=row(SUBNAME[s],[s],"")});
+    });
+    $("counts").innerHTML=h+"</tbody>";
+    apply();
+  }
+
+  function apply(){
+    var rings={}; side.querySelectorAll("[data-ring]").forEach(function(b){rings[b.dataset.ring]=b.checked});
+    var shown=0,places=0;
+    side.querySelectorAll("[data-sub]").forEach(function(b){
+      [100,200,300].forEach(function(r){
+        var k=b.dataset.sub+"|"+r,g=layers[k]; if(!g)return;
+        var on=b.checked&&rings[r];
+        if(on){if(!map.hasLayer(g))g.addTo(map);shown+=count[k]} else if(map.hasLayer(g))map.removeLayer(g);
+      });
+    });
+    var total=0; Object.keys(count).forEach(function(k){total+=count[k]});
+    $("showing").innerHTML="Showing "+fmt(shown)+" of "+fmt(total)+" places"+(shown===0?"<small>Tick a category and a distance to see places.</small>":"");
+    // parent tick states
+    var allOn=true,anyOn=false;
+    Object.keys(SUBS).forEach(function(cat){
+      var bs=[].slice.call(side.querySelectorAll('[data-cat="'+cat+'"]')),c=bs.filter(function(b){return b.checked}).length,top=side.querySelector('[data-top="'+cat+'"]');
+      top.checked=c===bs.length; top.indeterminate=c>0&&c<bs.length;
+      if(c<bs.length)allOn=false; if(c>0)anyOn=true;
+    });
+    $("c-all").checked=allOn; $("c-all").indeterminate=anyOn&&!allOn;
+  }
+
+
+  // ---------- export ----------
+  function shownRecs(){
+    var rings={},out=[]; side.querySelectorAll("[data-ring]").forEach(function(b){rings[b.dataset.ring]=b.checked});
+    side.querySelectorAll("[data-sub]").forEach(function(b){if(!b.checked)return;[100,200,300].forEach(function(r){if(rings[r])out=out.concat(recs[b.dataset.sub+"|"+r]||[])})});
+    return out;
+  }
+  function catOf(r){return r.cat==="metals"?"Metals":r.cat==="green"?"Green waste":"Pallets"}
+  function table(sep,q){
+    var head=["Category","Group","Type","Name","Stage","Address","Town","Postcode","Phone","Website","Distance from Geelong (km)","Distance measured by","Latitude","Longitude","Note"];
+    var rows=shownRecs().slice().sort(function(a,b){return a.cat<b.cat?-1:a.cat>b.cat?1:a.ring-b.ring||a.km-b.km});
+    var lines=[head].concat(rows.map(function(r){return[catOf(r),SUBNAME[r.sub],r.type,r.name,STAGE[r.ring],r.addr,r.town,r.pc,phone(r.phone),r.web,r.km,r.basis,r.lat,r.lon,r.note]}));
+    return{n:rows.length,text:lines.map(function(l){return l.map(function(v){v=String(v==null?"":v).replace(/[\r\n\t]+/g," ");if(/^[=@]/.test(v)||(/^[+\-]/.test(v)&&!/^-?\d+(\.\d+)?$/.test(v)))v="'"+v;return q?'"'+v.replace(/"/g,'""')+'"':v}).join(sep)}).join("\r\n")};
+  }
+  function phone(p){
+    p=String(p||"").replace(/\s+/g,""); if(!/^\+61\d{9}$/.test(p))return p;
+    var d="0"+p.slice(3); return d.charAt(1)==="4"?d.slice(0,4)+" "+d.slice(4,7)+" "+d.slice(7):d.slice(0,2)+" "+d.slice(2,6)+" "+d.slice(6);
+  }
+  function stamp(){var d=new Date(),p=function(n){return(n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+  function save(blob,name){
+    var a=document.createElement("a"),u=URL.createObjectURL(blob); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }
+  function msg(t){$("x-msg").textContent=t}
+  function summary(){
+    var cats=[],rings=[]; Object.keys(SUBS).forEach(function(cat){
+      var on=SUBS[cat].filter(function(s){return side.querySelector('[data-sub="'+s+'"]').checked});
+      if(on.length===SUBS[cat].length)cats.push(CATNAME[cat]); else if(on.length)cats.push(CATNAME[cat]+" ("+on.map(function(s){return SUBNAME[s].toLowerCase()}).join(", ")+")");
+    });
+    side.querySelectorAll("[data-ring]").forEach(function(b){if(b.checked)rings.push(b.dataset.ring+" km")});
+    return{cats:cats.join(" · ")||"Nothing ticked",rings:rings.length===3?"All stages to 300 km":rings.length?"Stages: "+rings.join(", "):"No stage ticked"};
+  }
+  $("x-csv").addEventListener("click",function(){
+    var t=table(",",true); if(!t.n){msg("Nothing is ticked, so there is no list to export.");return}
+    try{save(new Blob(["\ufeff"+t.text],{type:"text/csv;charset=utf-8"}),"7metals-places-"+stamp()+".csv");msg("Exported "+fmt(t.n)+" places as a CSV file. If no file appeared, use Copy list and paste into a spreadsheet.")}
+    catch(e){msg("This viewer blocked the download. Use Copy list and paste into a spreadsheet.")}
+  });
+  $("x-copy").addEventListener("click",function(){
+    var t=table("\t",false); if(!t.n){msg("Nothing is ticked, so there is no list to copy.");return}
+    try{navigator.clipboard.writeText(t.text).then(function(){msg("Copied "+fmt(t.n)+" places. Paste into Excel or Google Sheets.")},function(){msg("This viewer blocked copying. Use Export list instead.")})}
+    catch(e){msg("This viewer blocked copying. Use Export list instead.")}
+  });
+  function drawMap(){
+    var S=2,sz=map.getSize(),W=sz.x,H=sz.y,TOP=92,BOT=34,c=document.createElement("canvas"); c.width=W*S; c.height=(H+TOP+BOT)*S;
+    var g=c.getContext("2d"); g.scale(S,S);
+    var F=function(w,px,mono){return w+" "+px+"px "+(mono?'"IBM Plex Mono",monospace':'"Archivo",Arial,sans-serif')};
+    var P=function(lat,lon){var p=map.latLngToContainerPoint([lat,lon]);return[p.x,p.y+TOP]};
+    g.fillStyle="#14171A"; g.fillRect(0,0,W,H+TOP+BOT);
+    g.save(); g.beginPath(); g.rect(0,TOP,W,H); g.clip();
+    g.fillStyle="#0E1113"; g.fillRect(0,TOP,W,H);
+    g.beginPath(); VIC.coordinates.forEach(function(poly){poly.forEach(function(ring){ring.forEach(function(q,i){var p=P(q[1],q[0]);if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1])});g.closePath()})});
+    g.fillStyle="#262D34"; g.fill("evenodd"); g.strokeStyle="#6F7983"; g.lineWidth=1; g.stroke();
+    var circ=function(lat,lon,km){g.beginPath();for(var i=0;i<=120;i++){var a=i/120*2*Math.PI,p=P(lat+km/111.32*Math.cos(a),lon+km/(111.32*Math.cos(lat*Math.PI/180))*Math.sin(a));if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1])}};
+    circ(-37.81,144.96,38); g.fillStyle="rgba(111,121,131,.18)"; g.fill();
+    [[83,"PILOT · 100 KM","#FF5A1F",-37.36],[167,"200 KM","#6F7983",-36.6],[250,"300 KM","#6F7983",-35.86]].forEach(function(r){
+      circ(GEELONG[0],GEELONG[1],r[0]); g.setLineDash([3,7]); g.strokeStyle=r[2]; g.lineWidth=1.5; g.stroke(); g.setLineDash([]);
+      var p=P(r[3],144.36); g.font=F(600,11,1); g.textAlign="center"; g.lineWidth=4; g.strokeStyle="#14171A"; g.strokeText(r[1],p[0],p[1]+4); g.fillStyle=r[2]==="#FF5A1F"?"#FF5A1F":"#A3ADB6"; g.fillText(r[1],p[0],p[1]+4);
+    });
+    var text=function(t,x,y,align,font){g.font=font||F(800,13);g.textAlign=align||"center";g.lineWidth=4;g.strokeStyle="#14171A";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle="#EEF0F2";g.fillText(t,x,y)};
+    var rs=shownRecs();
+    rs.filter(function(r){return r.cat!=="metals"}).forEach(function(r){var p=P(r.lat,r.lon);g.beginPath();g.arc(p[0],p[1],4.5,0,7);g.fillStyle=COL[r.cat];g.fill();g.strokeStyle="#14171A";g.lineWidth=1;g.stroke()});
+    rs.filter(function(r){return r.sub==="dealer"}).forEach(function(r){var p=P(r.lat,r.lon);g.beginPath();g.moveTo(p[0]-4.5,p[1]-4.5);g.lineTo(p[0]+4.5,p[1]+4.5);g.moveTo(p[0]+4.5,p[1]-4.5);g.lineTo(p[0]-4.5,p[1]+4.5);g.strokeStyle="#E5484D";g.lineWidth=2.4;g.lineCap="round";g.stroke();g.lineCap="butt"});
+    rs.filter(function(r){return r.sub==="hold"}).forEach(function(r){var p=P(r.lat,r.lon);g.beginPath();g.arc(p[0],p[1],5,0,7);g.fillStyle="#14171A";g.fill();g.strokeStyle="rgba(255,90,31,.75)";g.lineWidth=1.5;g.stroke()});
+    rs.filter(function(r){return r.sub==="pick"}).forEach(function(r){
+      var p=P(r.lat,r.lon),big=r.label,rad=big?13:8; g.beginPath(); g.arc(p[0],p[1],rad,0,7);
+      if(r.pend){g.fillStyle="#14171A";g.fill();g.setLineDash([4,3]);g.strokeStyle="#FF5A1F";g.lineWidth=2.5;g.stroke();g.setLineDash([]);g.fillStyle="#FF5A1F"}
+      else{g.fillStyle="#FF5A1F";g.fill();g.strokeStyle="#14171A";g.lineWidth=2;g.stroke();g.fillStyle="#14171A"}
+      if(big){g.font=F(800,13);g.textAlign="center";g.fillText(r.pend?"?":String(r.no),p[0],p[1]+4.5);
+        var d=DIR[r.name]||"top",nm=r.name+(r.pend?" (call pending)":"");
+        if(d==="top")text(nm,p[0],p[1]-19);else if(d==="bottom")text(nm,p[0],p[1]+29);else if(d==="left")text(nm,p[0]-19,p[1]+4.5,"right");else text(nm,p[0]+19,p[1]+4.5,"left")}
+    });
+    var m=P(-37.81,144.96); text("Melbourne",m[0],m[1]+4);
+    var h=P(GEELONG[0],GEELONG[1]); g.beginPath(); [[0,-15],[11.7,-9.4],[14.6,3.3],[6.5,13.5],[-6.5,13.5],[-14.6,3.3],[-11.7,-9.4]].forEach(function(q,i){if(i)g.lineTo(h[0]+q[0],h[1]+q[1]);else g.moveTo(h[0]+q[0],h[1]+q[1])}); g.closePath(); g.fillStyle="#EEF0F2"; g.fill(); g.strokeStyle="#14171A"; g.lineWidth=2; g.stroke();
+    g.fillStyle="#14171A"; g.font=F(800,13); g.textAlign="center"; g.fillText("7",h[0],h[1]+5); text("Geelong yard",h[0]+20,h[1]+4.5,"left");
+    g.restore();
+    // header and footer
+    var sm=summary(); g.textAlign="left";
+    g.fillStyle="#FF5A1F"; g.font=F(600,11,1); g.fillText("7METALS · MATERIALS MAP · "+stamp(),16,22);
+    g.fillStyle="#EEF0F2"; g.font=F(800,20); g.fillText(fmt(rs.length)+" places shown",16,47);
+    g.fillStyle="#A3ADB6"; g.font=F(400,13); var line=sm.cats+"  |  "+sm.rings; while(g.measureText(line).width>W-32&&line.length>20)line=line.slice(0,-2); if(line.length<(sm.cats+"  |  "+sm.rings).length)line+="…"; g.fillText(line,16,67);
+    var x=16; [["#FF5A1F","Metals"],["#6CC36A","Green waste"],["#5AB0EA","Pallets"],["#E5484D","Scrap dealer"]].forEach(function(k){g.beginPath();g.arc(x+5,81,5,0,7);g.fillStyle=k[0];g.fill();g.fillStyle="#EEF0F2";g.font=F(600,12);g.fillText(k[1],x+15,85);x+=g.measureText(k[1]).width+38});
+    g.fillStyle="#A3ADB6"; g.font=F(400,11.5); g.fillText("Green waste and pallet places: Overture Maps, inferred from business type, not contacted. Rings are approximate. Internal working map.",16,TOP+H+21);
+    return c;
+  }
+  $("x-png").addEventListener("click",function(){
+    var go=function(){try{drawMap().toBlob(function(b){if(!b){msg("The map picture could not be made. Try again.");return}save(b,"7metals-map-"+stamp()+".png");msg("Exported the map as a PNG picture of the current view. If no file appeared, open this page in a normal browser tab.")},"image/png")}catch(e){msg("This viewer blocked the download: "+e.message)}};
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
+  });
+
+  side.addEventListener("change",function(e){
+    var b=e.target;
+    if(b.id==="c-all")side.querySelectorAll("[data-sub]").forEach(function(x){x.checked=b.checked});
+    else if(b.dataset.top)side.querySelectorAll('[data-cat="'+b.dataset.top+'"]').forEach(function(x){x.checked=b.checked});
+    apply();
+  });
+
+  Promise.all(["data/towns.json","data/competitors.json","data/vic-outline.json","data/places.json"].map(function(u){
+    return fetch(u).then(function(r){if(!r.ok)throw new Error(u+" returned "+r.status);return r.json()});
+  })).then(function(d){build(d[0],d[1],d[2],d[3])})
+  .catch(function(err){$("showing").innerHTML='<span class="err">The map data did not load ('+esc(err.message)+'). Reload the page to try again.</span>'});
+})();
+</script>
+</body>
+</html>
